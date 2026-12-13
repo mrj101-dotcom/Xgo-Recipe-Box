@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xgo Recipe Box — 6 Aussie Starter Recipes</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#faf6f0;color:#2b2118}
+  header{background:#7c3f16;color:#fff;padding:22px 16px}
+  header h1{margin:0;font-size:26px}
+  header p{margin:6px 0 0;opacity:.95;max-width:760px}
+  .badge{display:inline-block;background:#ffc53d;color:#2b2118;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;margin-top:10px}
+  main{max-width:960px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid #e6dccf;border-radius:12px;padding:16px;margin-bottom:14px}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .controls input[type=search]{flex:1;min-width:200px;padding:10px;border:1px solid #c9b8a3;border-radius:8px;font-size:15px}
+  .controls select{padding:10px;border:1px solid #c9b8a3;border-radius:8px;font-size:15px;background:#fff}
+  button{padding:10px 14px;border:0;border-radius:8px;background:#7c3f16;color:#fff;font-size:15px;cursor:pointer}
+  button.secondary{background:#f3ede4;color:#2b2118;border:1px solid #d8c9b5}
+  button.active{background:#0b6e4f}
+  button.small{padding:6px 10px;font-size:14px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .chip{padding:7px 11px;border:1px solid #d8c9b5;border-radius:999px;background:#fff;font-size:13px;cursor:pointer}
+  .chip.active{background:#7c3f16;color:#fff;border-color:#7c3f16}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .recipe{border:1px solid #e6dccf;border-radius:10px;padding:14px;background:#fffdf9;cursor:pointer}
+  .recipe h3{margin:0 0 6px;font-size:18px}
+  .recipe p{margin:6px 0;color:#5a4a3a;font-size:14px}
+  .meta{color:#6b5a48;font-size:13px}
+  .pill{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;background:#f3ede4;color:#2b2118;margin-right:4px}
+  .star{background:none;border:0;color:#c9b8a3;font-size:20px;padding:2px 6px;cursor:pointer}
+  .star.fav{color:#d9930d}
+  .row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .detail{background:#fff8ec;border:1px solid #e8cfa8;border-radius:12px;padding:16px;margin-bottom:14px}
+  .detail h2{margin:0 0 6px}
+  .detail p{margin:6px 0}
+  .detail h3{margin:14px 0 6px}
+  .detail ul,.detail ol{margin:6px 0;padding-left:22px}
+  .detail li{margin:4px 0;font-size:15px}
+  .shoplist li{list-style:none;margin:6px 0;font-size:15px}
+  .shoplist ul{padding-left:0}
+  .shoplist label{cursor:pointer}
+  .shoplist input[type=checkbox]{margin-right:8px}
+  .done{text-decoration:line-through;color:#8a7a68}
+  .note{color:#6b5a48;font-size:13px}
+  .empty{color:#6b5a48}
+  footer{max-width:960px;margin:0 auto;padding:0 16px 24px;color:#6b5a48;font-size:13px}
+  @media print{
+    header,.no-print,footer{display:none !important}
+    body{background:#fff}
+    main{max-width:100%;padding:0}
+    .card,.detail{border:0;padding:0;margin-bottom:12px}
+    .recipe{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Xgo Recipe Box</h1>
+  <p>Six starter Aussie recipes to keep in one place — search them, save your favourites, add the ingredients to a shopping list, and print a recipe or the list when you need it on paper.</p>
+  <span class="badge">DEMO RECIPES ONLY — not diet or nutrition advice</span>
+</header>
+<main>
+  <div class="card no-print">
+    <h2 style="margin-top:0">Find a recipe</h2>
+    <div class="controls">
+      <input type="search" id="q" placeholder="Search by name or ingredient, e.g. lamington, pumpkin, beef…" aria-label="Search recipes">
+      <select id="sort" aria-label="Sort recipes">
+        <option value="name">Sort: by name A–Z</option>
+        <option value="time">Sort: quickest first</option>
+      </select>
+      <button id="showFavsBtn" type="button">Show favourites only</button>
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="Filter by category"></div>
+    <p class="note" id="count"></p>
+    <p class="note">Favourites and your shopping list are saved in this browser only (localStorage). Nothing is sent anywhere, and no account is needed.</p>
+  </div>
+
+  <div class="detail" id="detail" hidden>
+    <h2 id="detailName"></h2>
+    <p id="detailMeta"></p>
+    <p id="detailDesc"></p>
+    <h3>Ingredients</h3>
+    <ul id="detailIngredients"></ul>
+    <h3>Method</h3>
+    <ol id="detailSteps"></ol>
+    <div class="controls no-print">
+      <button id="detailAddBtn" type="button">Add ingredients to shopping list</button>
+      <button id="detailFavBtn" type="button">☆ Add to favourites</button>
+      <button id="detailPrintBtn" type="button" class="secondary">Print this recipe</button>
+      <button id="detailCloseBtn" type="button" class="secondary">Close</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Recipes</h2>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="emptyMsg" hidden>No recipes match that search or filter — try clearing the search or choosing “All categories”.</p>
+  </div>
+
+  <div class="card" id="listCard">
+    <h2 style="margin-top:0">Shopping list</h2>
+    <p class="note">Tick an item off once you have it. Items already on the list are not added twice.</p>
+    <div class="shoplist"><ul id="shopList"></ul></div>
+    <p class="empty" id="listEmpty">Your shopping list is empty — open a recipe and choose “Add ingredients to shopping list”.</p>
+    <div class="controls no-print">
+      <button id="printListBtn" type="button" class="secondary">Print shopping list</button>
+      <button id="clearListBtn" type="button" class="secondary">Clear list</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">A note before you cook</h2>
+    <p class="note">These are simple demo recipes to show how the box works — they are not diet or nutrition advice, and they do not replace advice from a health professional. Check every ingredient for allergies and dietary needs before you cook, and check cooking times and temperatures with your own oven and stove, as they vary. Quantities are a starting point: adjust to taste and to how many people you are feeding.</p>
+  </div>
+</main>
+<footer>
+  Xgo Recipe Box v1.1 — original demo. Recipes are Xgo's own simple write-ups of classic Aussie dishes; no branding, logos or text are copied from any cookbook, brand or website. Works offline in a browser; favourites and shopping list stay on this device only.
+</footer>
+<script>
+var RECIPES = [
+  {
+    id: "meat-pie",
+    name: "Classic Aussie Meat Pie",
+    category: "Main",
+    time: 60,
+    serves: 4,
+    desc: "A golden, flaky pie filled with rich beef mince — a bakery classic, made at home.",
+    ingredients: ["500 g beef mince", "1 onion, finely chopped", "2 cloves garlic, crushed", "2 tbsp plain flour", "1 cup beef stock", "2 tbsp tomato sauce", "1 tbsp Worcestershire sauce", "1 tsp Vegemite (optional, for depth)", "2 sheets shortcrust pastry", "2 sheets puff pastry", "1 egg, beaten, to glaze", "Salt and pepper, to taste"],
+    steps: ["Heat a little oil in a pan and cook the onion and garlic until soft.", "Add the mince and cook, breaking it up, until browned all over.", "Stir in the flour, then the stock, tomato sauce, Worcestershire sauce and Vegemite if using.", "Simmer for 15 minutes until thick, season, then cool slightly.", "Line pie tins with shortcrust pastry, fill with the mince, and top with puff pastry.", "Trim, seal the edges, cut a small steam hole, and brush with beaten egg.", "Bake at 200°C for 25–30 minutes until golden and puffed. Rest 5 minutes before serving."]
+  },
+  {
+    id: "lamingtons",
+    name: "Lamingtons",
+    category: "Baking",
+    time: 45,
+    serves: 16,
+    desc: "Soft sponge squares dipped in chocolate icing and rolled in coconut — the classic Aussie afternoon-tea cake.",
+    ingredients: ["125 g butter, softened", "1 cup caster sugar", "2 eggs", "1 tsp vanilla extract", "1 3/4 cups self-raising flour", "1/2 cup milk", "2 cups icing sugar", "1/3 cup cocoa powder", "1/2 cup milk, extra, for icing", "2 cups desiccated coconut"],
+    steps: ["Beat butter and sugar until pale, then beat in eggs and vanilla.", "Fold in flour and milk in turns until just combined.", "Pour into a lined square tin and bake at 180°C for 25 minutes. Cool completely.", "Cut the sponge into 16 squares.", "Whisk icing sugar, cocoa and extra milk into a smooth, runny icing.", "Dip each square in icing, let the excess drip off, then roll in coconut.", "Set on a rack until the icing firms up."]
+  },
+  {
+    id: "pavlova",
+    name: "Pavlova with Passionfruit and Berries",
+    category: "Dessert",
+    time: 90,
+    serves: 8,
+    desc: "Crisp outside, marshmallowy inside, topped with cream, passionfruit and berries — a showpiece for a summer table.",
+    ingredients: ["4 egg whites, at room temperature", "1 cup caster sugar", "1 tsp white vinegar", "1 tsp cornflour", "1 tsp vanilla extract", "300 ml thickened cream, whipped", "2 passionfruit, pulp only", "1 cup mixed berries"],
+    steps: ["Whisk egg whites until soft peaks form.", "Add sugar a spoonful at a time, whisking until glossy and stiff.", "Fold in vinegar, cornflour and vanilla.", "Spoon onto a lined tray in a round, building the edges a little higher.", "Bake at 120°C for 1 hour, then turn the oven off and leave the pavlova inside until cool.", "Top with whipped cream, passionfruit pulp and berries just before serving."]
+  },
+  {
+    id: "damper",
+    name: "Campfire Damper",
+    category: "Bread",
+    time: 40,
+    serves: 6,
+    desc: "A simple soda bread from the bush — crusty outside, soft inside, best warm with butter and golden syrup.",
+    ingredients: ["3 cups self-raising flour", "1 tsp salt", "1 tbsp sugar", "1 1/2 cups milk", "Butter and golden syrup, to serve"],
+    steps: ["Mix flour, salt and sugar in a large bowl.", "Make a well, pour in the milk, and mix to a soft, slightly sticky dough.", "Turn onto a floured board and knead gently for a minute.", "Shape into a round, place on a lined tray, and score a cross on top.", "Bake at 200°C for 30 minutes until golden and hollow-sounding when tapped.", "Cool on a rack, then serve warm with butter and golden syrup."]
+  },
+  {
+    id: "bbq-lamb",
+    name: "Barbie Lamb Chops with Lemon and Rosemary",
+    category: "BBQ",
+    time: 25,
+    serves: 4,
+    desc: "Quick lamb chops with lemon, garlic and rosemary — made for the barbecue, and just as good in a hot pan.",
+    ingredients: ["8 lamb loin chops", "2 tbsp olive oil", "2 cloves garlic, crushed", "1 tbsp fresh rosemary, chopped", "1 lemon, zest and juice", "Salt and pepper, to taste", "Lemon wedges, to serve"],
+    steps: ["Mix oil, garlic, rosemary, lemon zest and juice, salt and pepper.", "Rub over the chops and rest for 10 minutes.", "Cook on a hot barbecue or pan for 3–4 minutes each side.", "Rest the chops for 5 minutes before serving.", "Serve with lemon wedges and a simple salad."]
+  },
+  {
+    id: "pumpkin-soup",
+    name: "Roast Pumpkin Soup",
+    category: "Soup",
+    time: 55,
+    serves: 4,
+    desc: "Sweet roast pumpkin blended smooth with onion and stock — a warming bowl for a cool evening.",
+    ingredients: ["1 kg pumpkin, peeled and chopped", "1 onion, chopped", "2 cloves garlic", "2 tbsp olive oil", "4 cups vegetable stock", "1/2 cup cream (optional)", "Salt and pepper, to taste", "Toasted pumpkin seeds, to serve"],
+    steps: ["Toss pumpkin, onion and garlic in oil, season, and roast at 200°C for 30 minutes until soft and golden at the edges.", "Tip into a pot with the stock and simmer for 10 minutes.", "Blend until smooth, adding a little extra stock if it is too thick.", "Stir in cream if using, and season to taste.", "Serve hot, scattered with toasted pumpkin seeds."]
+  }
+];
+
+var FAV_KEY = "xgo_recipe_box_favs_v1";
+var LIST_KEY = "xgo_recipe_box_list_v1";
+var CATEGORIES = ["All categories", "Main", "Baking", "Dessert", "Bread", "BBQ", "Soup"];
+var currentCategory = "All categories";
+var showFavsOnly = false;
+var currentDetailId = null;
+
+function loadJSON(key, fallback) {
+  try {
+    var v = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(v) ? v : fallback;
+  } catch (e) { return fallback; }
+}
+function saveJSON(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+}
+function getFavs() { return loadJSON(FAV_KEY, []); }
+function getList() { return loadJSON(LIST_KEY, []); }
+function isFav(id) { return getFavs().indexOf(id) !== -1; }
+function toggleFav(id) {
+  var favs = getFavs();
+  var i = favs.indexOf(id);
+  if (i === -1) { favs.push(id); } else { favs.splice(i, 1); }
+  saveJSON(FAV_KEY, favs);
+  render();
+  if (currentDetailId) { openDetail(currentDetailId); }
+}
+function getRecipe(id) {
+  for (var i = 0; i < RECIPES.length; i++) { if (RECIPES[i].id === id) { return RECIPES[i]; } }
+  return null;
+}
+function addToList(id) {
+  var recipe = getRecipe(id);
+  if (!recipe) { return; }
+  var list = getList();
+  recipe.ingredients.forEach(function (item) {
+    var exists = list.some(function (entry) { return entry.text === item; });
+    if (!exists) { list.push({ text: item, done: false, recipe: recipe.name }); }
+  });
+  saveJSON(LIST_KEY, list);
+  renderList();
+}
+function filteredRecipes() {
+  var q = (document.getElementById("q").value || "").toLowerCase().trim();
+  var out = RECIPES.filter(function (r) {
+    if (showFavsOnly && !isFav(r.id)) { return false; }
+    if (currentCategory !== "All categories" && r.category !== currentCategory) { return false; }
+    if (!q) { return true; }
+    var hay = (r.name + " " + r.category + " " + r.ingredients.join(" ")).toLowerCase();
+    return hay.indexOf(q) !== -1;
+  });
+  var sort = document.getElementById("sort").value;
+  out.sort(function (a, b) {
+    if (sort === "time") { return a.time - b.time; }
+    return a.name.localeCompare(b.name);
+  });
+  return out;
+}
+function renderCats() {
+  var box = document.getElementById("cats");
+  box.innerHTML = "";
+  CATEGORIES.forEach(function (cat) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (currentCategory === cat ? " active" : "");
+    b.textContent = cat;
+    b.setAttribute("data-cat", cat);
+    b.addEventListener("click", function () { currentCategory = cat; render(); });
+    box.appendChild(b);
+  });
+}
+function render() {
+  renderCats();
+  var list = filteredRecipes();
+  var grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  list.forEach(function (r) {
+    var card = document.createElement("div");
+    card.className = "recipe";
+    card.setAttribute("data-id", r.id);
+    var top = document.createElement("div");
+    top.className = "row";
+    var h = document.createElement("h3");
+    h.textContent = r.name;
+    var star = document.createElement("button");
+    star.type = "button";
+    star.className = "star" + (isFav(r.id) ? " fav" : "");
+    star.textContent = isFav(r.id) ? "★" : "☆";
+    star.setAttribute("aria-label", isFav(r.id) ? "Remove from favourites" : "Add to favourites");
+    star.addEventListener("click", function (e) { e.stopPropagation(); toggleFav(r.id); });
+    top.appendChild(h);
+    top.appendChild(star);
+    card.appendChild(top);
+    var pills = document.createElement("p");
+    pills.innerHTML = "";
+    var c1 = document.createElement("span"); c1.className = "pill"; c1.textContent = r.category;
+    var c2 = document.createElement("span"); c2.className = "pill"; c2.textContent = r.time + " min";
+    var c3 = document.createElement("span"); c3.className = "pill"; c3.textContent = "Serves " + r.serves;
+    pills.appendChild(c1); pills.appendChild(c2); pills.appendChild(c3);
+    card.appendChild(pills);
+    var p = document.createElement("p");
+    p.textContent = r.desc;
+    card.appendChild(p);
+    var add = document.createElement("button");
+    add.type = "button";
+    add.className = "secondary small no-print";
+    add.textContent = "Add ingredients to shopping list";
+    add.addEventListener("click", function (e) { e.stopPropagation(); addToList(r.id); });
+    card.appendChild(add);
+    card.addEventListener("click", function () { openDetail(r.id); });
+    grid.appendChild(card);
+  });
+  document.getElementById("emptyMsg").hidden = list.length !== 0;
+  document.getElementById("count").textContent = list.length + " of " + RECIPES.length + " recipes" + (showFavsOnly ? " (favourites only)" : "") + (currentCategory !== "All categories" ? " in " + currentCategory : "");
+  var favBtn = document.getElementById("showFavsBtn");
+  favBtn.classList.toggle("active", showFavsOnly);
+  favBtn.textContent = showFavsOnly ? "Showing favourites only — show all" : "Show favourites only";
+  renderList();
+}
+function renderList() {
+  var list = getList();
+  var ul = document.getElementById("shopList");
+  ul.innerHTML = "";
+  list.forEach(function (entry, idx) {
+    var li = document.createElement("li");
+    var label = document.createElement("label");
+    if (entry.done) { label.className = "done"; }
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !!entry.done;
+    cb.setAttribute("aria-label", "Tick off " + entry.text);
+    cb.addEventListener("change", function () {
+      var l = getList();
+      l[idx].done = cb.checked;
+      saveJSON(LIST_KEY, l);
+      renderList();
+    });
+    label.appendChild(cb);
+    label.appendChild(document.createTextNode(entry.text + "  "));
+    var small = document.createElement("span");
+    small.className = "note";
+    small.textContent = "(" + entry.recipe + ")";
+    label.appendChild(small);
+    var rm = document.createElement("button");
+    rm.type = "button";
+    rm.className = "secondary small no-print";
+    rm.textContent = "Remove";
+    rm.style.marginLeft = "8px";
+    rm.addEventListener("click", function () {
+      var l = getList();
+      l.splice(idx, 1);
+      saveJSON(LIST_KEY, l);
+      renderList();
+    });
+    li.appendChild(label);
+    li.appendChild(rm);
+    ul.appendChild(li);
+  });
+  document.getElementById("listEmpty").hidden = list.length !== 0;
+}
+function openDetail(id) {
+  var r = getRecipe(id);
+  if (!r) { return; }
+  currentDetailId = id;
+  document.getElementById("detail").hidden = false;
+  document.getElementById("detailName").textContent = r.name;
+  document.getElementById("detailMeta").textContent = r.category + "  ·  " + r.time + " min  ·  Serves " + r.serves;
+  document.getElementById("detailDesc").textContent = r.desc;
+  var ing = document.getElementById("detailIngredients");
+  ing.innerHTML = "";
+  r.ingredients.forEach(function (item) {
+    var li = document.createElement("li");
+    li.textContent = item;
+    ing.appendChild(li);
+  });
+  var steps = document.getElementById("detailSteps");
+  steps.innerHTML = "";
+  r.steps.forEach(function (step) {
+    var li = document.createElement("li");
+    li.textContent = step;
+    steps.appendChild(li);
+  });
+  var favBtn = document.getElementById("detailFavBtn");
+  favBtn.textContent = isFav(id) ? "★ In favourites — remove" : "☆ Add to favourites";
+  var detailEl = document.getElementById("detail");
+  if (detailEl.scrollIntoView) { detailEl.scrollIntoView(); }
+}
+document.getElementById("q").addEventListener("input", render);
+document.getElementById("sort").addEventListener("change", render);
+document.getElementById("showFavsBtn").addEventListener("click", function () { showFavsOnly = !showFavsOnly; render(); });
+document.getElementById("detailCloseBtn").addEventListener("click", function () {
+  document.getElementById("detail").hidden = true;
+  currentDetailId = null;
+});
+document.getElementById("detailFavBtn").addEventListener("click", function () { if (currentDetailId) { toggleFav(currentDetailId); } });
+document.getElementById("detailAddBtn").addEventListener("click", function () { if (currentDetailId) { addToList(currentDetailId); } });
+document.getElementById("detailPrintBtn").addEventListener("click", function () { window.print(); });
+document.getElementById("printListBtn").addEventListener("click", function () { window.print(); });
+document.getElementById("clearListBtn").addEventListener("click", function () { saveJSON(LIST_KEY, []); renderList(); });
+render();
+</script>
+</body>
+</html>
