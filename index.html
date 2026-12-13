@@ -4,77 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Xgo Recipe Box — 6 Aussie Starter Recipes</title>
+<title>Xgo Recipe Box v100.0 — 12 Aussie Starter Recipes</title>
 <style>
   *{box-sizing:border-box}
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#faf6f0;color:#2b2118}
-  header{background:#7c3f16;color:#fff;padding:22px 16px}
-
-  /* --- 2027-spec polish: glassy cards, soft shadows, dark/light, 44px targets --- */
-  :root{--accent:#7c3f16;color-scheme:light dark}
-  body{font-variant-numeric:tabular-nums}
-  header{padding:16px 16px 14px}
-  header h1{font-size:24px;line-height:1.2;letter-spacing:-.01em}
-  .app-icon svg{width:28px;height:28px;vertical-align:-6px;margin-right:8px}
-  .card,.detail,.stat{border-radius:18px;box-shadow:0 8px 24px rgba(16,24,40,.07);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  .top10-item,.recipe,.market,.compare-box{border-radius:14px;box-shadow:0 4px 14px rgba(16,24,40,.05)}
-  button{min-height:44px;border-radius:12px}
-  .chip{min-height:44px;display:inline-flex;align-items:center;border-radius:999px}
-  input,select,textarea{min-height:44px;border-radius:12px}
-  input[type=checkbox]{min-width:22px;min-height:22px}
-  .stat b,.item-price,td:first-child{font-variant-numeric:tabular-nums}
-  :focus-visible{outline:3px solid #7c3f16;outline-offset:2px}
-  .demo-log-card{background:rgba(255,255,255,.86)}
-  .demo-log-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-  .demo-log-head h2{margin:0}
-  .demo-log-label{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:4px 10px;opacity:.85}
-  .demo-log{list-style:none;margin:10px 0 0;padding:0;max-height:180px;overflow:auto;font-size:13px}
-  .demo-log li{display:flex;gap:8px;padding:7px 2px;border-bottom:1px solid rgba(0,0,0,.08)}
-  .demo-log time{font-variant-numeric:tabular-nums;font-weight:700;flex:none}
-  .privacy-note{border-top:1px solid rgba(0,0,0,.08);padding-top:10px}
-  @media (max-width:640px){
-    header h1{font-size:22px} header p{font-size:15px}
-    main{padding:12px} .card{padding:14px}
-    .controls{flex-direction:column;align-items:stretch} .controls input,.controls select,.controls button{width:100%}
-  }
-  @media (prefers-color-scheme:dark){
-    body{background:#10181f;color:#e8eef2}
-    .card,.detail,.stat,.compare-box,.top10-item,.recipe,.market{background:#182430;border-color:#2b3d4d;color:#e8eef2;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-    .demo-log-card{background:rgba(24,36,48,.86)}
-    .note,.meta,.cat,.empty,.item-meta,footer,.stat span{color:#a9bac6}
-    input,select,textarea{background:#1e2e3d;color:#e8eef2;border-color:#33465a}
-    .chip,button.secondary{background:#1e2e3d;color:#e8eef2;border-color:#33465a}
-    th,td{border-bottom-color:#2b3d4d} tbody tr:hover td{background:#1e2e3d}
-    .demo-log li{border-bottom-color:rgba(255,255,255,.1)}
-    .privacy-note{border-top-color:rgba(255,255,255,.12)}
-  }
-  @media print{.demo-log-card{display:none !important}}
-
-  header h1{margin:0;font-size:26px}
+  :root{--accent:#7c3f16;--bg:#faf6f0;--ink:#2b2118;--card:#fff;--card2:#fffdf9;--line:#e6dccf;--muted:#6b5a48;--soft:#f3ede4;--soft-line:#d8c9b5;color-scheme:light dark}
+  html[data-theme="dark"]{--bg:#10181f;--ink:#e8eef2;--card:#182430;--card2:#1c2b3a;--line:#2b3d4d;--muted:#a9bac6;--soft:#1e2e3d;--soft-line:#33465a;color-scheme:dark}
+  html[data-text="large"]{font-size:18px}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+  header{background:#7c3f16;color:#fff;padding:16px 16px 14px}
+  header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
   header p{margin:6px 0 0;opacity:.95;max-width:760px}
+  .app-icon svg{width:28px;height:28px;vertical-align:-6px;margin-right:8px}
+  .header-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .header-actions button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff}
   .badge{display:inline-block;background:#ffc53d;color:#2b2118;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;margin-top:10px}
+  .skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#2b2118;padding:10px 14px;z-index:10}
+  .skip-link:focus{left:8px;top:8px}
   main{max-width:960px;margin:0 auto;padding:16px}
-  .card{background:#fff;border:1px solid #e6dccf;border-radius:12px;padding:16px;margin-bottom:14px}
+  .card,.detail,.stat{border-radius:18px;box-shadow:0 8px 24px rgba(16,24,40,.07);background:var(--card);border:1px solid var(--line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+  .card h2,.detail h2{margin-top:0}
   .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .controls input[type=search]{flex:1;min-width:200px;padding:10px;border:1px solid #c9b8a3;border-radius:8px;font-size:15px}
-  .controls select{padding:10px;border:1px solid #c9b8a3;border-radius:8px;font-size:15px;background:#fff}
-  button{padding:10px 14px;border:0;border-radius:8px;background:#7c3f16;color:#fff;font-size:15px;cursor:pointer}
-  button.secondary{background:#f3ede4;color:#2b2118;border:1px solid #d8c9b5}
+  .controls input[type=search]{flex:1;min-width:200px;padding:10px;border:1px solid #c9b8a3;border-radius:8px;font-size:15px;background:var(--card);color:var(--ink)}
+  .controls select{padding:10px;border:1px solid #c9b8a3;border-radius:8px;font-size:15px;background:var(--card);color:var(--ink)}
+  button{padding:10px 14px;border:0;border-radius:12px;background:#7c3f16;color:#fff;font-size:15px;cursor:pointer;min-height:44px}
+  button.secondary{background:var(--soft);color:var(--ink);border:1px solid var(--soft-line)}
   button.active{background:#0b6e4f}
-  button.small{padding:6px 10px;font-size:14px}
+  button.small{padding:6px 10px;font-size:14px;min-height:44px}
+  button:disabled{opacity:.55;cursor:default}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-  .chip{padding:7px 11px;border:1px solid #d8c9b5;border-radius:999px;background:#fff;font-size:13px;cursor:pointer}
+  .chip{padding:7px 11px;border:1px solid var(--soft-line);border-radius:999px;background:var(--card);color:var(--ink);font-size:13px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
   .chip.active{background:#7c3f16;color:#fff;border-color:#7c3f16}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-  .recipe{border:1px solid #e6dccf;border-radius:10px;padding:14px;background:#fffdf9;cursor:pointer}
+  .recipe{border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(16,24,40,.05);padding:14px;background:var(--card2);cursor:pointer}
   .recipe h3{margin:0 0 6px;font-size:18px}
-  .recipe p{margin:6px 0;color:#5a4a3a;font-size:14px}
-  .meta{color:#6b5a48;font-size:13px}
-  .pill{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;background:#f3ede4;color:#2b2118;margin-right:4px}
-  .star{background:none;border:0;color:#c9b8a3;font-size:20px;padding:2px 6px;cursor:pointer}
+  .recipe p{margin:6px 0;color:var(--muted);font-size:14px}
+  .meta{color:var(--muted);font-size:13px}
+  .pill{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;background:var(--soft);color:var(--ink);margin-right:4px}
+  .tag-pill{background:#eef3ea;color:#2b4a22}
+  html[data-theme="dark"] .tag-pill{background:#22382a;color:#cfe8c8}
+  .star{background:none;border:0;color:#c9b8a3;font-size:20px;padding:2px 6px;cursor:pointer;min-height:44px;min-width:44px}
   .star.fav{color:#d9930d}
   .row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
   .detail{background:#fff8ec;border:1px solid #e8cfa8;border-radius:12px;padding:16px;margin-bottom:14px}
+  html[data-theme="dark"] .detail{background:#1c2b3a;border-color:#2b3d4d}
   .detail h2{margin:0 0 6px}
   .detail p{margin:6px 0}
   .detail h3{margin:14px 0 6px}
@@ -83,55 +56,148 @@
   .shoplist li{list-style:none;margin:6px 0;font-size:15px}
   .shoplist ul{padding-left:0}
   .shoplist label{cursor:pointer}
-  .shoplist input[type=checkbox]{margin-right:8px}
+  .shoplist input[type=checkbox]{margin-right:8px;min-width:22px;min-height:22px}
   .done{text-decoration:line-through;color:#8a7a68}
-  .note{color:#6b5a48;font-size:13px}
-  .empty{color:#6b5a48}
-  footer{max-width:960px;margin:0 auto;padding:0 16px 24px;color:#6b5a48;font-size:13px}
+  .note{color:var(--muted);font-size:13px}
+  .empty{color:var(--muted)}
+  footer{max-width:960px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:13px}
+  .demo-log-card{background:var(--card)}
+  .demo-log-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .demo-log-head h2{margin:0}
+  .demo-log-label{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:4px 10px;opacity:.85}
+  .demo-log{list-style:none;margin:10px 0 0;padding:0;max-height:180px;overflow:auto;font-size:13px}
+  .demo-log li{display:flex;gap:8px;padding:7px 2px;border-bottom:1px solid rgba(0,0,0,.08)}
+  .demo-log time{font-variant-numeric:tabular-nums;font-weight:700;flex:none}
+  .privacy-note{border-top:1px solid rgba(0,0,0,.08);padding-top:10px}
+  :focus-visible{outline:3px solid #7c3f16;outline-offset:2px}
+  input,select,textarea{min-height:44px;border-radius:12px}
+  input[type=text],input[type=number],input[type=search],select,textarea{width:100%;padding:10px;border:1px solid #c9b8a3;font-size:15px;background:var(--card);color:var(--ink);font-family:inherit}
+  textarea{min-height:88px;resize:vertical}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .form-grid .full{grid-column:1/-1}
+  label.field{display:block;font-size:14px;font-weight:600}
+  label.field input,label.field select,label.field textarea{margin-top:4px;font-weight:400}
+  .cook-panel{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;background:var(--card)}
+  .cook-step{font-size:18px;line-height:1.5;margin:10px 0}
+  .timer-big{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+  .scaler{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .scaler button{min-height:44px}
+  .recent-list{display:flex;gap:6px;flex-wrap:wrap}
+  @media (max-width:640px){
+    header h1{font-size:22px} header p{font-size:15px}
+    main{padding:12px} .card{padding:14px}
+    .controls{flex-direction:column;align-items:stretch} .controls input,.controls select,.controls button{width:100%}
+    .form-grid{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .header-actions button{flex:1}
+  }
+  @media (prefers-color-scheme:dark){
+    body{background:#10181f;color:#e8eef2}
+    .card,.detail,.recipe{background:#182430;border-color:#2b3d4d;color:#e8eef2;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+    .note,.meta,.empty,footer{color:#a9bac6}
+    input,select,textarea{background:#1e2e3d;color:#e8eef2;border-color:#33465a}
+    .chip,button.secondary{background:#1e2e3d;color:#e8eef2;border-color:#33465a}
+    .demo-log li{border-bottom-color:rgba(255,255,255,.1)}
+  }
+  html[data-theme="dark"] body{background:#10181f;color:#e8eef2}
+  html[data-theme="dark"] .card,html[data-theme="dark"] .detail,html[data-theme="dark"] .recipe{background:#182430;border-color:#2b3d4d;color:#e8eef2}
+  html[data-theme="dark"] .note,html[data-theme="dark"] .meta,html[data-theme="dark"] .empty,html[data-theme="dark"] footer{color:#a9bac6}
+  html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#1e2e3d;color:#e8eef2;border-color:#33465a}
+  html[data-theme="dark"] .chip,html[data-theme="dark"] button.secondary{background:#1e2e3d;color:#e8eef2;border-color:#33465a}
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important}}
   @media print{
     header,.no-print,footer{display:none !important}
-    body{background:#fff}
+    body{background:#fff;color:#000}
     main{max-width:100%;padding:0}
-    .card,.detail{border:0;padding:0;margin-bottom:12px}
+    .card,.detail{border:0;padding:0;margin-bottom:12px;box-shadow:none}
     .recipe{break-inside:avoid}
   }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#grid">Skip to recipes</a>
 <header>
   <h1><span class="app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/><path d="M9 7h6"/></svg></span>Xgo Recipe Box</h1>
-  <p>Six starter Aussie recipes to keep in one place — search them, save your favourites, add the ingredients to a shopping list, and print a recipe or the list when you need it on paper.</p>
+  <p>Twelve starter Aussie recipes to keep in one place — search them, save your favourites, add your own recipes, cook step by step, and print a recipe or the shopping list when you need it on paper.</p>
   <span class="badge">DEMO RECIPES ONLY — not diet or nutrition advice</span>
+  <div class="header-actions no-print">
+    <button id="themeBtn" type="button" aria-pressed="false">Dark mode: off</button>
+    <button id="textBtn" type="button" aria-pressed="false">Larger text: off</button>
+    <button id="randomBtn" type="button">Surprise me — random recipe</button>
+  </div>
 </header>
 <main>
   <div class="card no-print">
     <h2 style="margin-top:0">Find a recipe</h2>
     <div class="controls">
-      <input type="search" id="q" placeholder="Search by name or ingredient, e.g. lamington, pumpkin, beef…" aria-label="Search recipes">
+      <input type="search" id="q" placeholder="Search by name, ingredient or tag, e.g. lamington, pumpkin, beef…" aria-label="Search recipes">
       <select id="sort" aria-label="Sort recipes">
         <option value="name">Sort: by name A–Z</option>
         <option value="time">Sort: quickest first</option>
+        <option value="serves">Sort: serves (most first)</option>
+        <option value="cooked">Sort: most cooked first</option>
+        <option value="recent">Sort: recently added first</option>
       </select>
+      <select id="tagFilter" aria-label="Filter by tag"><option value="">All tags</option></select>
       <button id="showFavsBtn" type="button">Show favourites only</button>
+      <button id="quickBtn" type="button" class="secondary" aria-pressed="false">Under 30 min only</button>
     </div>
     <div class="chips" id="cats" role="group" aria-label="Filter by category"></div>
-    <p class="note" id="count"></p>
-    <p class="note">Favourites and your shopping list are saved in this browser only (localStorage). Nothing is sent anywhere, and no account is needed.</p>
+    <p class="note" id="count" aria-live="polite"></p>
+    <p class="note">Favourites, your own recipes and your shopping list are saved in this browser only (localStorage). Nothing is sent anywhere, and no account is needed. Press <kbd>/</kbd> to jump to search, <kbd>Esc</kbd> to close a recipe.</p>
   </div>
 
   <div class="detail" id="detail" hidden>
     <h2 id="detailName"></h2>
     <p id="detailMeta"></p>
     <p id="detailDesc"></p>
+    <p class="note" id="detailTags"></p>
+    <p class="note" id="detailCooked"></p>
+    <div class="scaler no-print" role="group" aria-label="Scale servings">
+      <span><strong>Servings:</strong></span>
+      <button type="button" data-scale="0.5">½× servings</button>
+      <button type="button" data-scale="1" class="secondary">1× servings</button>
+      <button type="button" data-scale="2">2× servings</button>
+      <span class="note" id="scaleNote">Quantities scale the number at the start of each ingredient.</span>
+    </div>
     <h3>Ingredients</h3>
     <ul id="detailIngredients"></ul>
     <h3>Method</h3>
     <ol id="detailSteps"></ol>
     <div class="controls no-print">
       <button id="detailAddBtn" type="button">Add ingredients to shopping list</button>
-      <button id="detailFavBtn" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.4l-5.9 3.1 1.3-6.6L2.5 9.4l6.6-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Add to favourites</button>
+      <button id="detailFavBtn" type="button">Add to favourites</button>
+      <button id="detailCookBtn" type="button">Mark as cooked</button>
       <button id="detailPrintBtn" type="button" class="secondary">Print this recipe</button>
+      <button id="detailCopyBtn" type="button" class="secondary">Copy recipe as text</button>
+      <button id="detailExportBtn" type="button" class="secondary">Save recipe as .txt</button>
+      <button id="detailEditBtn" type="button" class="secondary">Edit recipe</button>
+      <button id="detailDupBtn" type="button" class="secondary">Duplicate recipe</button>
+      <button id="detailDeleteBtn" type="button" class="secondary">Delete recipe</button>
       <button id="detailCloseBtn" type="button" class="secondary">Close</button>
+    </div>
+    <div class="cook-panel no-print" id="cookPanel">
+      <h3 style="margin-top:0">Cooking mode</h3>
+      <p class="note">One step at a time. Tick a step off when it is done; your place is kept while this recipe is open.</p>
+      <p class="cook-step" id="cookStep">Press “Start cooking” to begin at step 1.</p>
+      <p class="note" id="cookProgress"></p>
+      <div class="controls">
+        <button id="cookStartBtn" type="button">Start cooking</button>
+        <button id="cookPrevBtn" type="button" class="secondary">Previous step</button>
+        <button id="cookNextBtn" type="button" class="secondary">Next step</button>
+        <button id="cookDoneBtn" type="button" class="secondary">Tick this step done</button>
+        <button id="cookExitBtn" type="button" class="secondary">Exit cooking mode</button>
+      </div>
+      <h3>Kitchen timer</h3>
+      <p class="note">A simple countdown on this device only. It does not keep running if you close the page.</p>
+      <div class="controls">
+        <label class="field" style="min-width:120px">Minutes <input type="number" id="timerMins" value="10" min="1" max="180" aria-label="Timer minutes"></label>
+        <button id="timerStartBtn" type="button">Start timer</button>
+        <button id="timerPauseBtn" type="button" class="secondary">Pause</button>
+        <button id="timerResetBtn" type="button" class="secondary">Reset</button>
+        <span class="timer-big" id="timerDisplay" aria-live="polite">10:00</span>
+        <span class="note" id="timerMsg"></span>
+      </div>
     </div>
   </div>
 
@@ -141,15 +207,66 @@
     <p class="empty" id="emptyMsg" hidden>No recipes match that search or filter — try clearing the search or choosing “All categories”.</p>
   </div>
 
+  <div class="card no-print" id="recentCard">
+    <h2 style="margin-top:0">Recently viewed</h2>
+    <div class="recent-list" id="recentList"></div>
+    <p class="empty" id="recentEmpty">No recipes viewed yet in this browser — open a recipe and it will show up here.</p>
+  </div>
+
+  <div class="card no-print">
+    <h2 style="margin-top:0" id="formTitle">Add your own recipe</h2>
+    <p class="note">Your recipe is saved in this browser only. One ingredient per line, one step per line. Fields marked * are required. Demo recipes can be edited too — editing a demo recipe saves your edited copy as your own recipe and leaves the original demo unchanged.</p>
+    <form id="addForm">
+      <div class="form-grid">
+        <label class="field full">Recipe name * <input type="text" id="rName" required maxlength="120" placeholder="e.g. Mum's scones"></label>
+        <label class="field">Category * <select id="rCategory"><option>Main</option><option>Baking</option><option>Dessert</option><option>Bread</option><option>BBQ</option><option>Soup</option></select></label>
+        <label class="field">Difficulty <select id="rDifficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+        <label class="field">Time (minutes) * <input type="number" id="rTime" required min="1" max="1440" value="30"></label>
+        <label class="field">Serves * <input type="number" id="rServes" required min="1" max="100" value="4"></label>
+        <label class="field full">Tags (comma separated, optional) <input type="text" id="rTags" maxlength="200" placeholder="e.g. quick, family, weekend"></label>
+        <label class="field full">Short description * <textarea id="rDesc" required maxlength="500" placeholder="A sentence or two about the dish."></textarea></label>
+        <label class="field full">Ingredients — one per line * <textarea id="rIngredients" required placeholder="2 cups flour&#10;1 tsp salt"></textarea></label>
+        <label class="field full">Method — one step per line * <textarea id="rSteps" required placeholder="Mix the flour and salt.&#10;Bake at 180°C for 20 minutes."></textarea></label>
+      </div>
+      <p class="note" id="formMsg" aria-live="polite"></p>
+      <div class="controls">
+        <button type="submit" id="saveRecipeBtn">Save recipe</button>
+        <button type="button" id="cancelEditBtn" class="secondary" hidden>Cancel editing</button>
+        <button type="button" id="undoDeleteBtn" class="secondary" hidden>Undo last delete</button>
+      </div>
+    </form>
+  </div>
+
   <div class="card" id="listCard">
     <h2 style="margin-top:0">Shopping list</h2>
     <p class="note">Tick an item off once you have it. Items already on the list are not added twice.</p>
+    <p class="note" id="listCount" aria-live="polite"></p>
+    <div class="controls no-print">
+      <input type="text" id="customShopItem" placeholder="Add your own item, e.g. milk" aria-label="Add your own shopping item" style="flex:1;min-width:180px">
+      <button id="addCustomItemBtn" type="button">Add item</button>
+      <button id="checkAllBtn" type="button" class="secondary">Tick all</button>
+      <button id="uncheckAllBtn" type="button" class="secondary">Untick all</button>
+      <button id="copyListBtn" type="button" class="secondary">Copy list</button>
+      <button id="exportListBtn" type="button" class="secondary">Save list as .txt</button>
+    </div>
     <div class="shoplist"><ul id="shopList"></ul></div>
     <p class="empty" id="listEmpty">Your shopping list is empty — open a recipe and choose “Add ingredients to shopping list”.</p>
     <div class="controls no-print">
       <button id="printListBtn" type="button" class="secondary">Print shopping list</button>
       <button id="clearListBtn" type="button" class="secondary">Clear list</button>
     </div>
+  </div>
+
+  <div class="card no-print">
+    <h2 style="margin-top:0">Back up your recipes</h2>
+    <p class="note">Export saves a file on this device only. Import reads a file you choose, in this browser only — nothing is uploaded.</p>
+    <div class="controls">
+      <button id="exportAllBtn" type="button">Export all recipes (.json)</button>
+      <button id="exportAllTxtBtn" type="button" class="secondary">Export all recipes (.txt)</button>
+      <label class="field" style="flex:1;min-width:200px">Import recipes (.json) <input type="file" id="importFile" accept=".json,application/json"></label>
+      <button id="resetDemoBtn" type="button" class="secondary">Reset to demo recipes</button>
+    </div>
+    <p class="note" id="backupMsg" aria-live="polite"></p>
   </div>
 
   <div class="card">
@@ -164,191 +281,237 @@
   </section>
 </main>
 <footer>
-  Xgo Recipe Box v1.3 — original demo. Privacy: favourites and shopping list are saved in this browser only (localStorage); nothing is sent anywhere, no account needed. Recipes are Xgo's own simple write-ups of classic Aussie dishes; no branding, logos or text are copied from any cookbook, brand or website. Works offline in a browser; favourites and shopping list stay on this device only.
+  Xgo Recipe Box v100.0 — original demo. <span id="openedLocally"></span> Privacy: favourites, your own recipes and shopping list are saved in this browser only (localStorage); nothing is sent anywhere, no account needed. Recipes are Xgo's own simple write-ups of classic Aussie dishes; no branding, logos or text are copied from any cookbook, brand or website. Works offline in a browser; favourites and shopping list stay on this device only.
 </footer>
 <script>
+var VERSION = "100.0";
 var RECIPES = [
-  {
-    id: "meat-pie",
-    name: "Classic Aussie Meat Pie",
-    category: "Main",
-    time: 60,
-    serves: 4,
-    desc: "A golden, flaky pie filled with rich beef mince — a bakery classic, made at home.",
-    ingredients: ["500 g beef mince", "1 onion, finely chopped", "2 cloves garlic, crushed", "2 tbsp plain flour", "1 cup beef stock", "2 tbsp tomato sauce", "1 tbsp Worcestershire sauce", "1 tsp Vegemite (optional, for depth)", "2 sheets shortcrust pastry", "2 sheets puff pastry", "1 egg, beaten, to glaze", "Salt and pepper, to taste"],
-    steps: ["Heat a little oil in a pan and cook the onion and garlic until soft.", "Add the mince and cook, breaking it up, until browned all over.", "Stir in the flour, then the stock, tomato sauce, Worcestershire sauce and Vegemite if using.", "Simmer for 15 minutes until thick, season, then cool slightly.", "Line pie tins with shortcrust pastry, fill with the mince, and top with puff pastry.", "Trim, seal the edges, cut a small steam hole, and brush with beaten egg.", "Bake at 200°C for 25–30 minutes until golden and puffed. Rest 5 minutes before serving."]
-  },
-  {
-    id: "lamingtons",
-    name: "Lamingtons",
-    category: "Baking",
-    time: 45,
-    serves: 16,
-    desc: "Soft sponge squares dipped in chocolate icing and rolled in coconut — the classic Aussie afternoon-tea cake.",
-    ingredients: ["125 g butter, softened", "1 cup caster sugar", "2 eggs", "1 tsp vanilla extract", "1 3/4 cups self-raising flour", "1/2 cup milk", "2 cups icing sugar", "1/3 cup cocoa powder", "1/2 cup milk, extra, for icing", "2 cups desiccated coconut"],
-    steps: ["Beat butter and sugar until pale, then beat in eggs and vanilla.", "Fold in flour and milk in turns until just combined.", "Pour into a lined square tin and bake at 180°C for 25 minutes. Cool completely.", "Cut the sponge into 16 squares.", "Whisk icing sugar, cocoa and extra milk into a smooth, runny icing.", "Dip each square in icing, let the excess drip off, then roll in coconut.", "Set on a rack until the icing firms up."]
-  },
-  {
-    id: "pavlova",
-    name: "Pavlova with Passionfruit and Berries",
-    category: "Dessert",
-    time: 90,
-    serves: 8,
-    desc: "Crisp outside, marshmallowy inside, topped with cream, passionfruit and berries — a showpiece for a summer table.",
-    ingredients: ["4 egg whites, at room temperature", "1 cup caster sugar", "1 tsp white vinegar", "1 tsp cornflour", "1 tsp vanilla extract", "300 ml thickened cream, whipped", "2 passionfruit, pulp only", "1 cup mixed berries"],
-    steps: ["Whisk egg whites until soft peaks form.", "Add sugar a spoonful at a time, whisking until glossy and stiff.", "Fold in vinegar, cornflour and vanilla.", "Spoon onto a lined tray in a round, building the edges a little higher.", "Bake at 120°C for 1 hour, then turn the oven off and leave the pavlova inside until cool.", "Top with whipped cream, passionfruit pulp and berries just before serving."]
-  },
-  {
-    id: "damper",
-    name: "Campfire Damper",
-    category: "Bread",
-    time: 40,
-    serves: 6,
-    desc: "A simple soda bread from the bush — crusty outside, soft inside, best warm with butter and golden syrup.",
-    ingredients: ["3 cups self-raising flour", "1 tsp salt", "1 tbsp sugar", "1 1/2 cups milk", "Butter and golden syrup, to serve"],
-    steps: ["Mix flour, salt and sugar in a large bowl.", "Make a well, pour in the milk, and mix to a soft, slightly sticky dough.", "Turn onto a floured board and knead gently for a minute.", "Shape into a round, place on a lined tray, and score a cross on top.", "Bake at 200°C for 30 minutes until golden and hollow-sounding when tapped.", "Cool on a rack, then serve warm with butter and golden syrup."]
-  },
-  {
-    id: "bbq-lamb",
-    name: "Barbie Lamb Chops with Lemon and Rosemary",
-    category: "BBQ",
-    time: 25,
-    serves: 4,
-    desc: "Quick lamb chops with lemon, garlic and rosemary — made for the barbecue, and just as good in a hot pan.",
-    ingredients: ["8 lamb loin chops", "2 tbsp olive oil", "2 cloves garlic, crushed", "1 tbsp fresh rosemary, chopped", "1 lemon, zest and juice", "Salt and pepper, to taste", "Lemon wedges, to serve"],
-    steps: ["Mix oil, garlic, rosemary, lemon zest and juice, salt and pepper.", "Rub over the chops and rest for 10 minutes.", "Cook on a hot barbecue or pan for 3–4 minutes each side.", "Rest the chops for 5 minutes before serving.", "Serve with lemon wedges and a simple salad."]
-  },
-  {
-    id: "pumpkin-soup",
-    name: "Roast Pumpkin Soup",
-    category: "Soup",
-    time: 55,
-    serves: 4,
-    desc: "Sweet roast pumpkin blended smooth with onion and stock — a warming bowl for a cool evening.",
-    ingredients: ["1 kg pumpkin, peeled and chopped", "1 onion, chopped", "2 cloves garlic", "2 tbsp olive oil", "4 cups vegetable stock", "1/2 cup cream (optional)", "Salt and pepper, to taste", "Toasted pumpkin seeds, to serve"],
-    steps: ["Toss pumpkin, onion and garlic in oil, season, and roast at 200°C for 30 minutes until soft and golden at the edges.", "Tip into a pot with the stock and simmer for 10 minutes.", "Blend until smooth, adding a little extra stock if it is too thick.", "Stir in cream if using, and season to taste.", "Serve hot, scattered with toasted pumpkin seeds."]
-  }
+  {id:"meat-pie",name:"Classic Aussie Meat Pie",category:"Main",time:60,serves:4,difficulty:"Medium",tags:["beef","bakery","family"],desc:"A golden, flaky pie filled with rich beef mince — a bakery classic, made at home.",ingredients:["500 g beef mince","1 onion, finely chopped","2 cloves garlic, crushed","2 tbsp plain flour","1 cup beef stock","2 tbsp tomato sauce","1 tbsp Worcestershire sauce","1 tsp Vegemite (optional, for depth)","2 sheets shortcrust pastry","2 sheets puff pastry","1 egg, beaten, to glaze","Salt and pepper, to taste"],steps:["Heat a little oil in a pan and cook the onion and garlic until soft.","Add the mince and cook, breaking it up, until browned all over.","Stir in the flour, then the stock, tomato sauce, Worcestershire sauce and Vegemite if using.","Simmer for 15 minutes until thick, season, then cool slightly.","Line pie tins with shortcrust pastry, fill with the mince, and top with puff pastry.","Trim, seal the edges, cut a small steam hole, and brush with beaten egg.","Bake at 200°C for 25–30 minutes until golden and puffed. Rest 5 minutes before serving."]},
+  {id:"lamingtons",name:"Lamingtons",category:"Baking",time:45,serves:16,difficulty:"Medium",tags:["chocolate","coconut","afternoon tea"],desc:"Soft sponge squares dipped in chocolate icing and rolled in coconut — the classic Aussie afternoon-tea cake.",ingredients:["125 g butter, softened","1 cup caster sugar","2 eggs","1 tsp vanilla extract","1 3/4 cups self-raising flour","1/2 cup milk","2 cups icing sugar","1/3 cup cocoa powder","1/2 cup milk, extra, for icing","2 cups desiccated coconut"],steps:["Beat butter and sugar until pale, then beat in eggs and vanilla.","Fold in flour and milk in turns until just combined.","Pour into a lined square tin and bake at 180°C for 25 minutes. Cool completely.","Cut the sponge into 16 squares.","Whisk icing sugar, cocoa and extra milk into a smooth, runny icing.","Dip each square in icing, let the excess drip off, then roll in coconut.","Set on a rack until the icing firms up."]},
+  {id:"pavlova",name:"Pavlova with Passionfruit and Berries",category:"Dessert",time:90,serves:8,difficulty:"Medium",tags:["summer","berries","celebration"],desc:"Crisp outside, marshmallowy inside, topped with cream, passionfruit and berries — a showpiece for a summer table.",ingredients:["4 egg whites, at room temperature","1 cup caster sugar","1 tsp white vinegar","1 tsp cornflour","1 tsp vanilla extract","300 ml thickened cream, whipped","2 passionfruit, pulp only","1 cup mixed berries"],steps:["Whisk egg whites until soft peaks form.","Add sugar a spoonful at a time, whisking until glossy and stiff.","Fold in vinegar, cornflour and vanilla.","Spoon onto a lined tray in a round, building the edges a little higher.","Bake at 120°C for 1 hour, then turn the oven off and leave the pavlova inside until cool.","Top with whipped cream, passionfruit pulp and berries just before serving."]},
+  {id:"damper",name:"Campfire Damper",category:"Bread",time:40,serves:6,difficulty:"Easy",tags:["bread","campfire","simple"],desc:"A simple soda bread from the bush — crusty outside, soft inside, best warm with butter and golden syrup.",ingredients:["3 cups self-raising flour","1 tsp salt","1 tbsp sugar","1 1/2 cups milk","Butter and golden syrup, to serve"],steps:["Mix flour, salt and sugar in a large bowl.","Make a well, pour in the milk, and mix to a soft, slightly sticky dough.","Turn onto a floured board and knead gently for a minute.","Shape into a round, place on a lined tray, and score a cross on top.","Bake at 200°C for 30 minutes until golden and hollow-sounding when tapped.","Cool on a rack, then serve warm with butter and golden syrup."]},
+  {id:"bbq-lamb",name:"Barbie Lamb Chops with Lemon and Rosemary",category:"BBQ",time:25,serves:4,difficulty:"Easy",tags:["lamb","barbecue","quick"],desc:"Quick lamb chops with lemon, garlic and rosemary — made for the barbecue, and just as good in a hot pan.",ingredients:["8 lamb loin chops","2 tbsp olive oil","2 cloves garlic, crushed","1 tbsp fresh rosemary, chopped","1 lemon, zest and juice","Salt and pepper, to taste","Lemon wedges, to serve"],steps:["Mix oil, garlic, rosemary, lemon zest and juice, salt and pepper.","Rub over the chops and rest for 10 minutes.","Cook on a hot barbecue or pan for 3–4 minutes each side.","Rest the chops for 5 minutes before serving.","Serve with lemon wedges and a simple salad."]},
+  {id:"pumpkin-soup",name:"Roast Pumpkin Soup",category:"Soup",time:55,serves:4,difficulty:"Easy",tags:["pumpkin","warming","blended"],desc:"Sweet roast pumpkin blended smooth with onion and stock — a warming bowl for a cool evening.",ingredients:["1 kg pumpkin, peeled and chopped","1 onion, chopped","2 cloves garlic","2 tbsp olive oil","4 cups vegetable stock","1/2 cup cream (optional)","Salt and pepper, to taste","Toasted pumpkin seeds, to serve"],steps:["Toss pumpkin, onion and garlic in oil, season, and roast at 200°C for 30 minutes until soft and golden at the edges.","Tip into a pot with the stock and simmer for 10 minutes.","Blend until smooth, adding a little extra stock if it is too thick.","Stir in cream if using, and season to taste.","Serve hot, scattered with toasted pumpkin seeds."]},
+  {id:"anzac-biscuits",name:"Anzac Biscuits",category:"Baking",time:30,serves:24,difficulty:"Easy",tags:["oats","biscuits","classic"],desc:"Chewy golden biscuits with oats and golden syrup — a lunchbox classic that keeps well in a tin.",ingredients:["1 cup plain flour","1 cup rolled oats","1 cup desiccated coconut","3/4 cup caster sugar","125 g butter","2 tbsp golden syrup","1/2 tsp bicarbonate of soda","2 tbsp boiling water"],steps:["Mix flour, oats, coconut and sugar in a bowl.","Melt butter and golden syrup in a small pan.","Stir bicarbonate of soda into the boiling water, then add to the butter mixture — it will foam up.","Pour into the dry ingredients and mix to a dough.","Roll into balls, place on lined trays, and flatten slightly.","Bake at 160°C for 12–15 minutes until golden. Cool on the tray for 5 minutes, then move to a rack."]},
+  {id:"sausage-rolls",name:"Sausage Rolls",category:"Main",time:45,serves:8,difficulty:"Medium",tags:["pork","pastry","party"],desc:"Flaky pastry wrapped around seasoned sausage mince — a party favourite, hot from the oven.",ingredients:["500 g sausage mince","1 onion, finely chopped","1 carrot, grated","2 tbsp tomato sauce","1 tbsp Worcestershire sauce","1/2 cup breadcrumbs","2 sheets puff pastry","1 egg, beaten, to glaze","Sesame seeds, to sprinkle"],steps:["Mix sausage mince, onion, carrot, sauces and breadcrumbs in a bowl.","Cut each pastry sheet in half and spoon mince along one long edge.","Roll up, seal the edge with a little water, and cut each roll into 4 pieces.","Place on a lined tray, brush with beaten egg, and sprinkle with sesame seeds.","Bake at 200°C for 25 minutes until golden and cooked through.","Rest 5 minutes before serving."]},
+  {id:"choc-ripple-cake",name:"Choc Ripple Cake",category:"Dessert",time:20,serves:8,difficulty:"Easy",tags:["chocolate","no-bake","cream"],desc:"Chocolate biscuits layered with whipped cream and left to soften overnight — no baking, just patience.",ingredients:["2 packets choc ripple biscuits","600 ml thickened cream, whipped","1 tsp vanilla extract","1 tbsp icing sugar","Grated chocolate, to serve"],steps:["Whip the cream with vanilla and icing sugar until soft peaks form.","Spread cream on one biscuit, top with another, and repeat to make a log.","Lay the log on its side on a serving plate and cover the outside with the rest of the cream.","Cover and chill in the fridge overnight, or for at least 6 hours.","Slice on the diagonal to show the layers and scatter with grated chocolate."]},
+  {id:"vegemite-scrolls",name:"Vegemite and Cheese Scrolls",category:"Bread",time:50,serves:12,difficulty:"Medium",tags:["cheese","scrolls","snack"],desc:"Soft scrolls swirled with Vegemite and melted cheese — a bakery snack, made at home.",ingredients:["2 cups self-raising flour","1 tsp salt","60 g butter, cold and cubed","3/4 cup milk","2 tbsp Vegemite","1 1/2 cups grated tasty cheese"],steps:["Rub butter into flour and salt until it looks like breadcrumbs.","Stir in milk to make a soft dough, then knead gently for a minute.","Roll the dough into a rectangle about 1 cm thick.","Spread Vegemite over the dough, then scatter with cheese.","Roll up from the long side and cut into 12 scrolls.","Place cut-side up on a lined tray and bake at 200°C for 20 minutes until golden."]},
+  {id:"garlic-prawns",name:"Garlic Prawns",category:"BBQ",time:20,serves:4,difficulty:"Easy",tags:["prawns","garlic","quick"],desc:"Plump prawns tossed in garlic butter and lemon — quick on the barbecue or in a hot pan.",ingredients:["800 g raw prawns, peeled and deveined","3 tbsp butter","3 cloves garlic, crushed","1 tbsp lemon juice","1 tbsp chopped parsley","Salt and pepper, to taste","Lemon wedges, to serve"],steps:["Melt butter in a large pan or on a barbecue plate over medium-high heat.","Add garlic and cook for 30 seconds until fragrant.","Add prawns in a single layer and cook for 2 minutes each side until pink.","Squeeze over lemon juice, scatter with parsley, and season.","Serve straight away with lemon wedges."]},
+  {id:"corn-soup",name:"Sweet Corn and Bacon Soup",category:"Soup",time:35,serves:4,difficulty:"Easy",tags:["corn","bacon","warming"],desc:"Sweet corn blended with potato and finished with crisp bacon — a quick, warming soup.",ingredients:["4 corn cobs, kernels cut off","1 onion, chopped","1 potato, peeled and chopped","3 cups vegetable stock","4 rashers bacon, chopped","2 tbsp olive oil","Salt and pepper, to taste"],steps:["Cook bacon in a pot until crisp, then lift it out and set aside.","Cook onion in the oil until soft, then add potato, corn and stock.","Simmer for 20 minutes until the potato is soft.","Blend half the soup and return it to the pot for a chunky texture.","Season, serve hot, and scatter with the crisp bacon."]}
 ];
+RECIPES.forEach(function(r){ r.custom=false; r.createdAt=0; });
 
 var STAR_FILLED = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.4l-5.9 3.1 1.3-6.6L2.5 9.4l6.6-.8z" fill="currentColor"/></svg>';
 var STAR_OUTLINE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.4l-5.9 3.1 1.3-6.6L2.5 9.4l6.6-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 
-  /* Demo log: timestamped simulated entries only, capped at 30, Clear button. No live data.
-     Perf (v1.3): one cached time formatter — no new Intl object per entry. */
-  var LOG_CAP = 30;
-  var _logTimeFmt = null;
-  try { _logTimeFmt = new Intl.DateTimeFormat('en-AU', {hour12:false, hour:'2-digit', minute:'2-digit', second:'2-digit', timeZone:'Australia/Brisbane'}); } catch(e){ _logTimeFmt = null; }
-  function logDemo(msg){
-    var list = document.getElementById('demoLog'); if(!list) return;
-    var empty = document.getElementById('demoLogEmpty');
-    var li = document.createElement('li');
-    var t = document.createElement('time');
-    t.textContent = _logTimeFmt ? _logTimeFmt.format(new Date()) : new Date().toLocaleTimeString('en-AU', {hour12:false});
-    var span = document.createElement('span'); span.textContent = msg;
-    li.appendChild(t); li.appendChild(span); list.appendChild(li);
-    while (list.children.length > LOG_CAP) { list.removeChild(list.firstChild); }
-    if (empty) empty.hidden = list.children.length > 0;
-  }
-  function clearDemoLog(){
-    var list = document.getElementById('demoLog'); if(list) list.innerHTML = '';
-    var empty = document.getElementById('demoLogEmpty'); if(empty) empty.hidden = false;
-  }
-  var _clearLogBtn = document.getElementById('clearLogBtn');
-  if (_clearLogBtn) _clearLogBtn.addEventListener('click', function(){ clearDemoLog(); logDemo('Demo log cleared (simulated entry).'); });
+/* --- Demo log (simulated entries only, capped at 30) --- */
+var LOG_CAP = 30;
+var _logTimeFmt = null;
+try { _logTimeFmt = new Intl.DateTimeFormat('en-AU', {hour12:false, hour:'2-digit', minute:'2-digit', second:'2-digit', timeZone:'Australia/Brisbane'}); } catch(e){ _logTimeFmt = null; }
+function logDemo(msg){
+  var list = document.getElementById('demoLog'); if(!list) return;
+  var empty = document.getElementById('demoLogEmpty');
+  var li = document.createElement('li');
+  var t = document.createElement('time');
+  t.textContent = _logTimeFmt ? _logTimeFmt.format(new Date()) : new Date().toLocaleTimeString('en-AU', {hour12:false});
+  var span = document.createElement('span'); span.textContent = msg;
+  li.appendChild(t); li.appendChild(span); list.appendChild(li);
+  while (list.children.length > LOG_CAP) { list.removeChild(list.firstChild); }
+  if (empty) empty.hidden = list.children.length > 0;
+}
+function clearDemoLog(){
+  var list = document.getElementById('demoLog'); if(list) list.innerHTML = '';
+  var empty = document.getElementById('demoLogEmpty'); if(empty) empty.hidden = false;
+}
+var _clearLogBtn = document.getElementById('clearLogBtn');
+if (_clearLogBtn) _clearLogBtn.addEventListener('click', function(){ clearDemoLog(); logDemo('Demo log cleared (simulated entry).'); });
 
+/* --- Storage keys (v1 keys kept so existing favourites / lists carry over) --- */
 var FAV_KEY = "xgo_recipe_box_favs_v1";
 var LIST_KEY = "xgo_recipe_box_list_v1";
+var CUSTOM_KEY = "xgo_recipe_box_custom_v100";
+var COOKED_KEY = "xgo_recipe_box_cooked_v100";
+var RECENT_KEY = "xgo_recipe_box_recent_v100";
+var THEME_KEY = "xgo_recipe_box_theme_v100";
+var TEXT_KEY = "xgo_recipe_box_text_v100";
 var CATEGORIES = ["All categories", "Main", "Baking", "Dessert", "Bread", "BBQ", "Soup"];
 var currentCategory = "All categories";
 var showFavsOnly = false;
+var quickOnly = false;
+var currentTag = "";
 var currentDetailId = null;
-/* Perf (v1.3): cache the parsed favourites / shopping list in memory instead of
-   JSON-parsing localStorage on every card (isFav ran once per recipe per render),
-   and cache the hot DOM nodes once instead of looking them up per render. */
-var _favsCache = null, _listCache = null;
-var _qEl = document.getElementById("q"), _sortEl = document.getElementById("sort");
+var currentScale = 1;
+var editingId = null;
+var lastDeleted = null;
+var cookIndex = -1;
+var cookDone = {};
+var timerId = null, timerRemaining = 600, timerRunning = false;
+var _favsCache = null, _listCache = null, _customCache = null, _cookedCache = null, _recentCache = null;
+var _qEl = document.getElementById("q"), _sortEl = document.getElementById("sort"), _tagEl = document.getElementById("tagFilter");
 var _gridEl = document.getElementById("grid"), _countEl = document.getElementById("count");
 var _favBtnEl = document.getElementById("showFavsBtn"), _emptyMsgEl = document.getElementById("emptyMsg");
 var _shopListEl = document.getElementById("shopList"), _listEmptyEl = document.getElementById("listEmpty");
-/* Precomputed lowercase search text per recipe — built once, not per keystroke. */
-RECIPES.forEach(function (r) { r._hay = (r.name + " " + r.category + " " + r.ingredients.join(" ")).toLowerCase(); });
 
 function loadJSON(key, fallback) {
-  try {
-    var v = JSON.parse(localStorage.getItem(key));
-    return Array.isArray(v) ? v : fallback;
-  } catch (e) { return fallback; }
+  try { var v = JSON.parse(localStorage.getItem(key)); return Array.isArray(v) || (v && typeof v === "object") ? v : fallback; } catch (e) { return fallback; }
 }
 function saveJSON(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
-  if (key === FAV_KEY) { _favsCache = value; }
-  if (key === LIST_KEY) { _listCache = value; }
+  if (key === FAV_KEY) _favsCache = value;
+  if (key === LIST_KEY) _listCache = value;
+  if (key === CUSTOM_KEY) _customCache = value;
+  if (key === COOKED_KEY) _cookedCache = value;
+  if (key === RECENT_KEY) _recentCache = value;
 }
-function getFavs() { if (_favsCache) { return _favsCache; } _favsCache = loadJSON(FAV_KEY, []); return _favsCache; }
-function getList() { if (_listCache) { return _listCache; } _listCache = loadJSON(LIST_KEY, []); return _listCache; }
+function getFavs() { if (_favsCache) return _favsCache; _favsCache = loadJSON(FAV_KEY, []); return _favsCache; }
+function getList() { if (_listCache) return _listCache; _listCache = loadJSON(LIST_KEY, []); return _listCache; }
+function getCustom() {
+  if (_customCache) return _customCache;
+  var raw = loadJSON(CUSTOM_KEY, []);
+  _customCache = Array.isArray(raw) ? raw.filter(function(r){ return r && r.name && Array.isArray(r.ingredients) && Array.isArray(r.steps); }) : [];
+  return _customCache;
+}
+function getCooked() { if (_cookedCache) return _cookedCache; _cookedCache = loadJSON(COOKED_KEY, {}); if (Array.isArray(_cookedCache)) _cookedCache = {}; return _cookedCache; }
+function getRecent() { if (_recentCache) return _recentCache; _recentCache = loadJSON(RECENT_KEY, []); return Array.isArray(_recentCache) ? _recentCache : []; }
+function getAllRecipes() { return RECIPES.concat(getCustom()); }
+function getRecipe(id) { var all = getAllRecipes(); for (var i=0;i<all.length;i++) if (all[i].id===id) return all[i]; return null; }
 function isFav(id) { return getFavs().indexOf(id) !== -1; }
+function slugify(name){ return name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60) || "recipe"; }
+function confirmAction(msg){ try { if (typeof window.confirm === "function") return window.confirm(msg); } catch(e){} return true; }
+function downloadFile(filename, text, mime){
+  window.__lastExport = {filename:filename, text:text};
+  try {
+    if (typeof Blob === "undefined" || !window.URL || !URL.createObjectURL) return false;
+    var blob = new Blob([text], {type: mime || "text/plain"});
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); return true;
+  } catch(e){ return false; }
+}
+function copyText(text){
+  window.__lastCopied = text;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text); return true; }
+  } catch(e){}
+  try { var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); return true; } catch(e){ return false; }
+}
+function recipeAsText(r){
+  var lines = [r.name, r.category + " · " + r.time + " min · Serves " + r.serves + " · " + (r.difficulty||"Easy"), "", r.desc, "", "Ingredients:"];
+  r.ingredients.forEach(function(i){ lines.push("- " + i); });
+  lines.push("", "Method:");
+  r.steps.forEach(function(s,i){ lines.push((i+1) + ". " + s); });
+  lines.push("", "— Xgo Recipe Box v" + VERSION + " (demo recipes only — not diet or nutrition advice)");
+  return lines.join("\n");
+}
+/* Servings scaler: scales the number at the start of an ingredient, incl. fractions. */
+var FRACS = {"½":0.5,"¼":0.25,"¾":0.75,"⅓":1/3,"⅔":2/3};
+function formatQty(n){
+  if (Math.abs(n - Math.round(n)) < 0.001) return String(Math.round(n));
+  var r = Math.round(n*10)/10; return (r % 1 === 0) ? String(r) : r.toFixed(1).replace(/\.0$/,"");
+}
+function scaleIngredient(text, factor){
+  if (factor === 1) return text;
+  var m = text.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?|[½¼¾⅓⅔])\s*(.*)$/);
+  if (!m) return text;
+  var raw = m[1], rest = m[2], val;
+  if (FRACS[raw] !== undefined) val = FRACS[raw];
+  else if (raw.indexOf(" ") !== -1) { var p = raw.split(" "); var f = p[1].split("/"); val = parseFloat(p[0]) + parseInt(f[0],10)/parseInt(f[1],10); }
+  else if (raw.indexOf("/") !== -1) { var q = raw.split("/"); val = parseInt(q[0],10)/parseInt(q[1],10); }
+  else val = parseFloat(raw);
+  if (isNaN(val)) return text;
+  return formatQty(val * factor) + (rest ? " " + rest : "");
+}
 function toggleFav(id) {
-  var favs = getFavs();
-  var i = favs.indexOf(id);
+  var favs = getFavs(); var i = favs.indexOf(id);
   if (i === -1) { favs.push(id); logDemo('Added a recipe to favourites (simulated).'); } else { favs.splice(i, 1); logDemo('Removed a recipe from favourites (simulated).'); }
-  saveJSON(FAV_KEY, favs);
-  render();
-  /* Perf (v1.3): only the detail favourite button changes — don't rebuild the whole
-     detail view (and don't log another "Opened recipe" entry) on a fav toggle. */
-  if (currentDetailId) { updateDetailFav(); }
+  saveJSON(FAV_KEY, favs); render();
+  if (currentDetailId) updateDetailFav();
 }
 function updateDetailFav() {
   var favBtn = document.getElementById("detailFavBtn");
   favBtn.innerHTML = isFav(currentDetailId) ? STAR_FILLED + " In favourites \u2014 remove" : STAR_OUTLINE + " Add to favourites";
 }
-function getRecipe(id) {
-  for (var i = 0; i < RECIPES.length; i++) { if (RECIPES[i].id === id) { return RECIPES[i]; } }
-  return null;
-}
 function addToList(id) {
-  var recipe = getRecipe(id);
-  if (!recipe) { return; }
+  var recipe = getRecipe(id); if (!recipe) return;
   var list = getList();
   recipe.ingredients.forEach(function (item) {
     var exists = list.some(function (entry) { return entry.text === item; });
-    if (!exists) { list.push({ text: item, done: false, recipe: recipe.name }); }
+    if (!exists) list.push({ text: item, done: false, recipe: recipe.name });
   });
   saveJSON(LIST_KEY, list);
   logDemo('Added ' + recipe.name + ' ingredients to the shopping list (simulated).');
   renderList();
 }
+function markCooked(id){
+  var r = getRecipe(id); if (!r) return;
+  var c = getCooked(); var e = c[id] || {count:0, last:""};
+  e.count += 1; e.last = new Date().toISOString().slice(0,10); c[id] = e; saveJSON(COOKED_KEY, c);
+  logDemo('Marked ' + r.name + ' as cooked (simulated).');
+  renderCookedLine(); render();
+}
+function renderCookedLine(){
+  var el = document.getElementById("detailCooked"); if (!el || !currentDetailId) return;
+  var c = getCooked()[currentDetailId];
+  el.textContent = c ? ("Cooked " + c.count + (c.count === 1 ? " time" : " times") + " · Last cooked: " + c.last) : "Not cooked yet in this browser.";
+}
+function pushRecent(id){
+  var rec = getRecent().filter(function(x){ return x !== id; });
+  rec.unshift(id); rec = rec.slice(0,5); saveJSON(RECENT_KEY, rec); renderRecent();
+}
+function renderRecent(){
+  var box = document.getElementById("recentList"); if (!box) return;
+  var rec = getRecent(); box.innerHTML = "";
+  document.getElementById("recentEmpty").hidden = rec.length !== 0;
+  rec.forEach(function(id){
+    var r = getRecipe(id); if (!r) return;
+    var b = document.createElement("button"); b.type="button"; b.className="chip"; b.textContent = r.name;
+    b.addEventListener("click", function(){ openDetail(id); }); box.appendChild(b);
+  });
+}
 function filteredRecipes() {
   var q = (_qEl.value || "").toLowerCase().trim();
   var favs = showFavsOnly ? getFavs() : null;
-  var out = RECIPES.filter(function (r) {
-    if (favs && favs.indexOf(r.id) === -1) { return false; }
-    if (currentCategory !== "All categories" && r.category !== currentCategory) { return false; }
-    if (!q) { return true; }
-    return r._hay.indexOf(q) !== -1;
+  var cooked = getCooked();
+  var out = getAllRecipes().filter(function (r) {
+    if (favs && favs.indexOf(r.id) === -1) return false;
+    if (currentCategory !== "All categories" && r.category !== currentCategory) return false;
+    if (quickOnly && r.time > 30) return false;
+    if (currentTag && (!r.tags || r.tags.indexOf(currentTag) === -1)) return false;
+    if (!q) return true;
+    var hay = (r.name + " " + r.category + " " + (r.tags||[]).join(" ") + " " + r.ingredients.join(" ")).toLowerCase();
+    return hay.indexOf(q) !== -1;
   });
   var sort = _sortEl.value;
   out.sort(function (a, b) {
-    if (sort === "time") { return a.time - b.time; }
+    if (sort === "time") return a.time - b.time;
+    if (sort === "serves") return b.serves - a.serves;
+    if (sort === "cooked") return ((cooked[b.id]||{}).count||0) - ((cooked[a.id]||{}).count||0);
+    if (sort === "recent") return (b.createdAt||0) - (a.createdAt||0);
     return a.name.localeCompare(b.name);
   });
   return out;
 }
-/* Perf (v1.3): category chips are built once; later renders only flip the active class
-   instead of destroying and rebuilding every chip (and its listener) per keystroke. */
+function buildTagOptions(){
+  var tags = {};
+  getAllRecipes().forEach(function(r){ (r.tags||[]).forEach(function(t){ tags[t]=true; }); });
+  var cur = _tagEl.value;
+  _tagEl.innerHTML = '<option value="">All tags</option>';
+  Object.keys(tags).sort().forEach(function(t){
+    var o = document.createElement("option"); o.value = t; o.textContent = t; _tagEl.appendChild(o);
+  });
+  if (tags[cur]) _tagEl.value = cur; else { _tagEl.value = ""; currentTag = ""; }
+}
 var _catsBuilt = false;
 function renderCats() {
   var box = document.getElementById("cats");
   if (_catsBuilt) {
     var chips = box.querySelectorAll(".chip");
-    for (var i = 0; i < chips.length; i++) { chips[i].classList.toggle("active", chips[i].getAttribute("data-cat") === currentCategory); }
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle("active", chips[i].getAttribute("data-cat") === currentCategory);
     return;
   }
   box.innerHTML = "";
   CATEGORIES.forEach(function (cat) {
     var b = document.createElement("button");
-    b.type = "button";
-    b.className = "chip" + (currentCategory === cat ? " active" : "");
-    b.textContent = cat;
+    b.type = "button"; b.className = "chip" + (currentCategory === cat ? " active" : ""); b.textContent = cat;
     b.setAttribute("data-cat", cat);
     b.addEventListener("click", function () { currentCategory = cat; render(); });
     box.appendChild(b);
@@ -356,43 +519,32 @@ function renderCats() {
   _catsBuilt = true;
 }
 function render() {
-  renderCats();
+  renderCats(); buildTagOptions();
   var list = filteredRecipes();
-  /* Perf (v1.3): build the grid in a DocumentFragment and attach it once —
-     one reflow instead of one per card. */
   var frag = document.createDocumentFragment();
   _gridEl.innerHTML = "";
   list.forEach(function (r) {
     var card = document.createElement("div");
-    card.className = "recipe";
-    card.setAttribute("data-id", r.id);
-    var top = document.createElement("div");
-    top.className = "row";
-    var h = document.createElement("h3");
-    h.textContent = r.name;
-    var star = document.createElement("button");
-    star.type = "button";
+    card.className = "recipe"; card.setAttribute("data-id", r.id);
+    var top = document.createElement("div"); top.className = "row";
+    var h = document.createElement("h3"); h.textContent = r.name;
+    var star = document.createElement("button"); star.type = "button";
     star.className = "star" + (isFav(r.id) ? " fav" : "");
     star.innerHTML = isFav(r.id) ? STAR_FILLED : STAR_OUTLINE;
     star.setAttribute("aria-label", isFav(r.id) ? "Remove from favourites" : "Add to favourites");
     star.addEventListener("click", function (e) { e.stopPropagation(); toggleFav(r.id); });
-    top.appendChild(h);
-    top.appendChild(star);
-    card.appendChild(top);
+    top.appendChild(h); top.appendChild(star); card.appendChild(top);
     var pills = document.createElement("p");
-    pills.innerHTML = "";
-    var c1 = document.createElement("span"); c1.className = "pill"; c1.textContent = r.category;
-    var c2 = document.createElement("span"); c2.className = "pill"; c2.textContent = r.time + " min";
-    var c3 = document.createElement("span"); c3.className = "pill"; c3.textContent = "Serves " + r.serves;
-    pills.appendChild(c1); pills.appendChild(c2); pills.appendChild(c3);
+    [[r.category,"pill"],[r.time + " min","pill"],["Serves " + r.serves,"pill"],[(r.difficulty||"Easy"),"pill"]].forEach(function(pair){
+      var s = document.createElement("span"); s.className = pair[1]; s.textContent = pair[0]; pills.appendChild(s);
+    });
+    if (r.custom) { var c = document.createElement("span"); c.className = "pill"; c.textContent = "Yours"; pills.appendChild(c); }
+    (r.tags||[]).forEach(function(t){ var s=document.createElement("span"); s.className="pill tag-pill"; s.textContent=t; pills.appendChild(s); });
     card.appendChild(pills);
-    var p = document.createElement("p");
-    p.textContent = r.desc;
-    card.appendChild(p);
-    var add = document.createElement("button");
-    add.type = "button";
-    add.className = "secondary small no-print";
-    add.textContent = "Add ingredients to shopping list";
+    var p = document.createElement("p"); p.textContent = r.desc; card.appendChild(p);
+    var cooked = getCooked()[r.id];
+    if (cooked) { var cp = document.createElement("p"); cp.className = "meta"; cp.textContent = "Cooked " + cooked.count + (cooked.count===1?" time":" times"); card.appendChild(cp); }
+    var add = document.createElement("button"); add.type = "button"; add.className = "secondary small no-print"; add.textContent = "Add ingredients to shopping list";
     add.addEventListener("click", function (e) { e.stopPropagation(); addToList(r.id); });
     card.appendChild(add);
     card.addEventListener("click", function () { openDetail(r.id); });
@@ -400,102 +552,316 @@ function render() {
   });
   _gridEl.appendChild(frag);
   _emptyMsgEl.hidden = list.length !== 0;
-  _countEl.textContent = list.length + " of " + RECIPES.length + " recipes" + (showFavsOnly ? " (favourites only)" : "") + (currentCategory !== "All categories" ? " in " + currentCategory : "");
+  _countEl.textContent = list.length + " of " + getAllRecipes().length + " recipes" + (showFavsOnly ? " (favourites only)" : "") + (currentCategory !== "All categories" ? " in " + currentCategory : "") + (quickOnly ? " · under 30 min" : "") + (currentTag ? " · tag: " + currentTag : "");
   _favBtnEl.classList.toggle("active", showFavsOnly);
   _favBtnEl.textContent = showFavsOnly ? "Showing favourites only — show all" : "Show favourites only";
-  renderList();
+  var qb = document.getElementById("quickBtn"); qb.classList.toggle("active", quickOnly); qb.setAttribute("aria-pressed", String(quickOnly));
+  renderList(); renderRecent();
 }
 function renderList() {
   var list = getList();
-  /* Perf (v1.3): fragment — one attach for the whole list. */
   var frag = document.createDocumentFragment();
   _shopListEl.innerHTML = "";
   list.forEach(function (entry, idx) {
     var li = document.createElement("li");
-    var label = document.createElement("label");
-    if (entry.done) { label.className = "done"; }
-    var cb = document.createElement("input");
-    cb.type = "checkbox";
-    cb.checked = !!entry.done;
-    cb.setAttribute("aria-label", "Tick off " + entry.text);
-    cb.addEventListener("change", function () {
-      var l = getList();
-      l[idx].done = cb.checked;
-      saveJSON(LIST_KEY, l);
-      renderList();
-    });
-    label.appendChild(cb);
-    label.appendChild(document.createTextNode(entry.text + "  "));
-    var small = document.createElement("span");
-    small.className = "note";
-    small.textContent = "(" + entry.recipe + ")";
-    label.appendChild(small);
-    var rm = document.createElement("button");
-    rm.type = "button";
-    rm.className = "secondary small no-print";
-    rm.textContent = "Remove";
-    rm.style.marginLeft = "8px";
-    rm.addEventListener("click", function () {
-      var l = getList();
-      l.splice(idx, 1);
-      saveJSON(LIST_KEY, l);
-      renderList();
-    });
-    li.appendChild(label);
-    li.appendChild(rm);
-    frag.appendChild(li);
+    var label = document.createElement("label"); if (entry.done) label.className = "done";
+    var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!entry.done; cb.setAttribute("aria-label", "Tick off " + entry.text);
+    cb.addEventListener("change", function () { var l = getList(); l[idx].done = cb.checked; saveJSON(LIST_KEY, l); renderList(); });
+    label.appendChild(cb); label.appendChild(document.createTextNode(entry.text + "  "));
+    var small = document.createElement("span"); small.className = "note"; small.textContent = "(" + entry.recipe + ")"; label.appendChild(small);
+    var rm = document.createElement("button"); rm.type = "button"; rm.className = "secondary small no-print"; rm.textContent = "Remove"; rm.style.marginLeft = "8px";
+    rm.addEventListener("click", function () { var l = getList(); l.splice(idx, 1); saveJSON(LIST_KEY, l); renderList(); });
+    li.appendChild(label); li.appendChild(rm); frag.appendChild(li);
   });
   _shopListEl.appendChild(frag);
   _listEmptyEl.hidden = list.length !== 0;
+  var done = list.filter(function(e){ return e.done; }).length;
+  document.getElementById("listCount").textContent = list.length ? (list.length + " item" + (list.length===1?"":"s") + " · " + done + " ticked · " + (list.length-done) + " to get") : "";
+}
+function renderDetailIngredients(){
+  var r = getRecipe(currentDetailId); if (!r) return;
+  var ing = document.getElementById("detailIngredients"); ing.innerHTML = "";
+  r.ingredients.forEach(function (item) { var li = document.createElement("li"); li.textContent = scaleIngredient(item, currentScale); ing.appendChild(li); });
+  document.getElementById("detailMeta").textContent = r.category + "  ·  " + r.time + " min  ·  Serves " + formatQty(r.serves * currentScale) + "  ·  " + (r.difficulty||"Easy") + (currentScale !== 1 ? "  ·  scaled " + currentScale + "×" : "");
+  document.getElementById("scaleNote").textContent = currentScale === 1 ? "Quantities scale the number at the start of each ingredient." : "Showing quantities scaled " + currentScale + "× — serves " + formatQty(r.serves * currentScale) + ".";
+  document.querySelectorAll(".scaler button[data-scale]").forEach(function(b){ b.classList.toggle("active", parseFloat(b.getAttribute("data-scale")) === currentScale); });
 }
 function openDetail(id) {
-  var r = getRecipe(id);
-  if (!r) { return; }
-  currentDetailId = id;
+  var r = getRecipe(id); if (!r) return;
+  currentDetailId = id; currentScale = 1; cookIndex = -1; cookDone = {}; stopTimer();
   logDemo('Opened recipe: ' + r.name + ' (simulated).');
+  pushRecent(id);
   document.getElementById("detail").hidden = false;
   document.getElementById("detailName").textContent = r.name;
-  document.getElementById("detailMeta").textContent = r.category + "  ·  " + r.time + " min  ·  Serves " + r.serves;
   document.getElementById("detailDesc").textContent = r.desc;
-  var ing = document.getElementById("detailIngredients");
-  ing.innerHTML = "";
-  r.ingredients.forEach(function (item) {
-    var li = document.createElement("li");
-    li.textContent = item;
-    ing.appendChild(li);
-  });
-  var steps = document.getElementById("detailSteps");
-  steps.innerHTML = "";
-  r.steps.forEach(function (step) {
-    var li = document.createElement("li");
-    li.textContent = step;
-    steps.appendChild(li);
-  });
-  updateDetailFav();
+  document.getElementById("detailTags").textContent = (r.tags && r.tags.length) ? ("Tags: " + r.tags.join(", ")) : "";
+  renderDetailIngredients();
+  var steps = document.getElementById("detailSteps"); steps.innerHTML = "";
+  r.steps.forEach(function (step) { var li = document.createElement("li"); li.textContent = step; steps.appendChild(li); });
+  updateDetailFav(); renderCookedLine(); renderCookStep();
   var detailEl = document.getElementById("detail");
-  if (detailEl.scrollIntoView) { detailEl.scrollIntoView(); }
+  if (detailEl.scrollIntoView) { try { detailEl.scrollIntoView(); } catch(e){} }
+  var h = document.getElementById("detailName"); if (h.focus) { h.setAttribute("tabindex","-1"); }
 }
-/* Perf (v1.3): debounced search — one render per pause in typing (150 ms) instead of
-   a full grid + list rebuild on every keystroke. */
+function closeDetail(){
+  document.getElementById("detail").hidden = true; currentDetailId = null; stopTimer();
+  var q = document.getElementById("q"); if (q && q.focus) { /* keep focus where it was; do not yank it */ }
+}
+function renderCookStep(){
+  var r = getRecipe(currentDetailId);
+  var stepEl = document.getElementById("cookStep"), prog = document.getElementById("cookProgress");
+  if (!r) { stepEl.textContent = "Open a recipe to cook it."; prog.textContent = ""; return; }
+  if (cookIndex < 0) { stepEl.textContent = "Press “Start cooking” to begin at step 1."; prog.textContent = r.steps.length + " steps in total."; return; }
+  var doneMark = cookDone[cookIndex] ? " ✓ done" : "";
+  stepEl.textContent = "Step " + (cookIndex+1) + " of " + r.steps.length + ": " + r.steps[cookIndex] + doneMark;
+  prog.textContent = "Step " + (cookIndex+1) + " of " + r.steps.length + " · " + Object.keys(cookDone).length + " step" + (Object.keys(cookDone).length===1?"":"s") + " ticked done";
+}
+function stopTimer(){ if (timerId) { clearInterval(timerId); timerId = null; } timerRunning = false; }
+function fmtTimer(s){ var m = Math.floor(s/60), sec = s%60; return m + ":" + (sec<10?"0":"") + sec; }
+function tickTimer(){
+  timerRemaining -= 1;
+  document.getElementById("timerDisplay").textContent = fmtTimer(Math.max(0, timerRemaining));
+  if (timerRemaining <= 0) { stopTimer(); document.getElementById("timerMsg").textContent = "Time's up — check the stove or oven."; logDemo('Kitchen timer finished (simulated).'); }
+}
+/* --- Add / edit / duplicate / delete custom recipes --- */
+function linesOf(id){ return document.getElementById(id).value.split("\n").map(function(s){ return s.trim(); }).filter(function(s){ return s.length > 0; }); }
+function fillForm(r){
+  document.getElementById("rName").value = r ? r.name : "";
+  document.getElementById("rCategory").value = r ? r.category : "Main";
+  document.getElementById("rDifficulty").value = r ? (r.difficulty||"Easy") : "Easy";
+  document.getElementById("rTime").value = r ? r.time : 30;
+  document.getElementById("rServes").value = r ? r.serves : 4;
+  document.getElementById("rTags").value = r ? (r.tags||[]).join(", ") : "";
+  document.getElementById("rDesc").value = r ? r.desc : "";
+  document.getElementById("rIngredients").value = r ? r.ingredients.join("\n") : "";
+  document.getElementById("rSteps").value = r ? r.steps.join("\n") : "";
+}
+function startEdit(id){
+  var r = getRecipe(id); if (!r) return;
+  editingId = r.custom ? id : null;
+  fillForm(r);
+  document.getElementById("formTitle").textContent = r.custom ? ("Editing: " + r.name) : ("Editing a copy of: " + r.name + " (saves as your own recipe)");
+  document.getElementById("cancelEditBtn").hidden = false;
+  document.getElementById("formMsg").textContent = r.custom ? "" : "Demo recipes are not changed — your edit is saved as your own recipe.";
+  var f = document.getElementById("addForm"); if (f.scrollIntoView) { try { f.scrollIntoView(); } catch(e){} }
+  document.getElementById("rName").focus();
+}
+function deleteRecipe(id){
+  var r = getRecipe(id); if (!r) return;
+  if (!confirmAction("Delete “" + r.name + "”" + (r.custom ? "" : " (your copy — the demo original stays)") + "? You can undo it once.")) return;
+  if (r.custom) {
+    var custom = getCustom().filter(function(x){ return x.id !== id; });
+    lastDeleted = {recipe: r, kind: "custom"};
+    saveJSON(CUSTOM_KEY, custom);
+  } else {
+    lastDeleted = {recipe: r, kind: "demo-note"};
+    var favs = getFavs().filter(function(x){ return x !== id; }); saveJSON(FAV_KEY, favs);
+    logDemo('Removed demo recipe ' + r.name + ' from favourites view (simulated) — demo recipes themselves cannot be deleted.');
+    document.getElementById("undoDeleteBtn").hidden = false;
+    closeDetail(); render(); return;
+  }
+  var favs2 = getFavs().filter(function(x){ return x !== id; }); saveJSON(FAV_KEY, favs2);
+  document.getElementById("undoDeleteBtn").hidden = false;
+  logDemo('Deleted recipe: ' + r.name + ' (simulated).');
+  closeDetail(); render();
+}
+function undoDelete(){
+  if (!lastDeleted) return;
+  if (lastDeleted.kind === "custom") {
+    var custom = getCustom(); custom.push(lastDeleted.recipe); saveJSON(CUSTOM_KEY, custom);
+    logDemo('Undid delete — restored ' + lastDeleted.recipe.name + ' (simulated).');
+  } else {
+    logDemo('Undid the favourites change (simulated).');
+  }
+  lastDeleted = null; document.getElementById("undoDeleteBtn").hidden = true; render();
+}
+document.getElementById("addForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("rName").value.trim();
+  var time = parseInt(document.getElementById("rTime").value, 10);
+  var serves = parseInt(document.getElementById("rServes").value, 10);
+  var ingredients = linesOf("rIngredients"), steps = linesOf("rSteps");
+  var msg = document.getElementById("formMsg");
+  if (!name || !time || time < 1 || !serves || serves < 1 || !document.getElementById("rDesc").value.trim() || !ingredients.length || !steps.length) {
+    msg.textContent = "Please fill in the name, time, serves, description, at least one ingredient and at least one step.";
+    return;
+  }
+  var tags = document.getElementById("rTags").value.split(",").map(function(s){ return s.trim().toLowerCase(); }).filter(function(s){ return s; });
+  var custom = getCustom();
+  if (editingId) {
+    var found = false;
+    custom = custom.map(function(r){
+      if (r.id === editingId) { found = true; return {id:r.id, name:name, category:document.getElementById("rCategory").value, time:time, serves:serves, difficulty:document.getElementById("rDifficulty").value, tags:tags, desc:document.getElementById("rDesc").value.trim(), ingredients:ingredients, steps:steps, custom:true, createdAt:r.createdAt||Date.now()}; }
+      return r;
+    });
+    if (found) { saveJSON(CUSTOM_KEY, custom); msg.textContent = "Saved your edited recipe: " + name + "."; logDemo('Edited your recipe: ' + name + ' (simulated).'); }
+    editingId = null;
+  } else {
+    var id = slugify(name) + "-" + Date.now().toString(36);
+    custom.push({id:id, name:name, category:document.getElementById("rCategory").value, time:time, serves:serves, difficulty:document.getElementById("rDifficulty").value, tags:tags, desc:document.getElementById("rDesc").value.trim(), ingredients:ingredients, steps:steps, custom:true, createdAt:Date.now()});
+    saveJSON(CUSTOM_KEY, custom); msg.textContent = "Saved your recipe: " + name + "."; logDemo('Added your recipe: ' + name + ' (simulated).');
+  }
+  document.getElementById("formTitle").textContent = "Add your own recipe";
+  document.getElementById("cancelEditBtn").hidden = true;
+  fillForm(null); render();
+});
+document.getElementById("cancelEditBtn").addEventListener("click", function(){
+  editingId = null; fillForm(null);
+  document.getElementById("formTitle").textContent = "Add your own recipe";
+  document.getElementById("cancelEditBtn").hidden = true;
+  document.getElementById("formMsg").textContent = "";
+});
+document.getElementById("undoDeleteBtn").addEventListener("click", undoDelete);
+
+/* --- Search / sort / filter wiring --- */
 var _searchTimer = null;
-document.getElementById("q").addEventListener("input", function(){
-  var qEl = document.getElementById("q");
-  if (_searchTimer) { clearTimeout(_searchTimer); }
+_qEl.addEventListener("input", function(){
+  if (_searchTimer) clearTimeout(_searchTimer);
   _searchTimer = setTimeout(function(){
-    var q = qEl.value.trim(); if(q) logDemo('Searched recipes for \u201c' + q + '\u201d (simulated).'); render();
+    var q = _qEl.value.trim(); if(q) logDemo('Searched recipes for \u201c' + q + '\u201d (simulated).'); render();
   }, 150);
 });
-document.getElementById("sort").addEventListener("change", render);
+_sortEl.addEventListener("change", render);
+_tagEl.addEventListener("change", function(){ currentTag = _tagEl.value; render(); });
 document.getElementById("showFavsBtn").addEventListener("click", function () { showFavsOnly = !showFavsOnly; render(); });
-document.getElementById("detailCloseBtn").addEventListener("click", function () {
-  document.getElementById("detail").hidden = true;
-  currentDetailId = null;
+document.getElementById("quickBtn").addEventListener("click", function(){ quickOnly = !quickOnly; render(); });
+document.getElementById("randomBtn").addEventListener("click", function(){
+  var all = filteredRecipes(); if (!all.length) return;
+  var r = all[Math.floor(Math.random()*all.length)];
+  logDemo('Picked a random recipe: ' + r.name + ' (simulated).'); openDetail(r.id);
 });
-document.getElementById("detailFavBtn").addEventListener("click", function () { if (currentDetailId) { toggleFav(currentDetailId); } });
-document.getElementById("detailAddBtn").addEventListener("click", function () { if (currentDetailId) { addToList(currentDetailId); } });
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && currentDetailId) closeDetail();
+  if (e.key === "/" && document.activeElement !== _qEl && document.activeElement.tagName !== "TEXTAREA" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); _qEl.focus(); }
+});
+/* --- Detail wiring --- */
+document.getElementById("detailCloseBtn").addEventListener("click", closeDetail);
+document.getElementById("detailFavBtn").addEventListener("click", function () { if (currentDetailId) toggleFav(currentDetailId); });
+document.getElementById("detailAddBtn").addEventListener("click", function () { if (currentDetailId) addToList(currentDetailId); });
+document.getElementById("detailCookBtn").addEventListener("click", function () { if (currentDetailId) markCooked(currentDetailId); });
 document.getElementById("detailPrintBtn").addEventListener("click", function () { logDemo('Printed a recipe (simulated).'); window.print(); });
+document.getElementById("detailCopyBtn").addEventListener("click", function(){ var r=getRecipe(currentDetailId); if(r){ copyText(recipeAsText(r)); logDemo('Copied a recipe as text (simulated).'); } });
+document.getElementById("detailExportBtn").addEventListener("click", function(){ var r=getRecipe(currentDetailId); if(r){ downloadFile(slugify(r.name)+"-recipe.txt", recipeAsText(r), "text/plain"); logDemo('Saved a recipe as .txt (simulated).'); } });
+document.getElementById("detailEditBtn").addEventListener("click", function(){ if (currentDetailId) startEdit(currentDetailId); });
+document.getElementById("detailDupBtn").addEventListener("click", function(){
+  var r = getRecipe(currentDetailId); if (!r) return;
+  var custom = getCustom();
+  var copy = JSON.parse(JSON.stringify(r)); copy.id = slugify(r.name) + "-copy-" + Date.now().toString(36); copy.name = r.name + " (copy)"; copy.custom = true; copy.createdAt = Date.now();
+  custom.push(copy); saveJSON(CUSTOM_KEY, custom); logDemo('Duplicated recipe: ' + r.name + ' (simulated).'); render(); openDetail(copy.id);
+});
+document.getElementById("detailDeleteBtn").addEventListener("click", function(){ if (currentDetailId) deleteRecipe(currentDetailId); });
+document.querySelectorAll(".scaler button[data-scale]").forEach(function(b){
+  b.addEventListener("click", function(){ currentScale = parseFloat(b.getAttribute("data-scale")); renderDetailIngredients(); logDemo('Scaled servings to ' + currentScale + '× (simulated).'); });
+});
+/* Cooking mode */
+document.getElementById("cookStartBtn").addEventListener("click", function(){ var r=getRecipe(currentDetailId); if(!r) return; cookIndex = 0; cookDone = {}; renderCookStep(); logDemo('Started cooking mode (simulated).'); });
+document.getElementById("cookPrevBtn").addEventListener("click", function(){ if (cookIndex > 0) { cookIndex -= 1; renderCookStep(); } });
+document.getElementById("cookNextBtn").addEventListener("click", function(){ var r=getRecipe(currentDetailId); if(r && cookIndex >= 0 && cookIndex < r.steps.length-1) { cookIndex += 1; renderCookStep(); } });
+document.getElementById("cookDoneBtn").addEventListener("click", function(){ if (cookIndex >= 0) { cookDone[cookIndex] = true; renderCookStep(); } });
+document.getElementById("cookExitBtn").addEventListener("click", function(){ cookIndex = -1; cookDone = {}; renderCookStep(); });
+/* Timer */
+document.getElementById("timerStartBtn").addEventListener("click", function(){
+  var mins = parseInt(document.getElementById("timerMins").value, 10) || 10;
+  if (!timerRunning) { if (timerRemaining <= 0 || timerRemaining === 600 && document.getElementById("timerDisplay").textContent === "10:00") timerRemaining = mins * 60; }
+  timerRemaining = timerRemaining > 0 && timerRunning === false && document.getElementById("timerDisplay").textContent !== fmtTimer(timerRemaining) ? timerRemaining : timerRemaining;
+  if (timerRemaining <= 0) timerRemaining = mins * 60;
+  document.getElementById("timerDisplay").textContent = fmtTimer(timerRemaining);
+  document.getElementById("timerMsg").textContent = "";
+  stopTimer(); timerRunning = true; timerId = setInterval(tickTimer, 1000);
+  logDemo('Started the kitchen timer (simulated).');
+});
+document.getElementById("timerPauseBtn").addEventListener("click", function(){ stopTimer(); document.getElementById("timerMsg").textContent = "Paused at " + document.getElementById("timerDisplay").textContent + "."; });
+document.getElementById("timerResetBtn").addEventListener("click", function(){
+  stopTimer(); var mins = parseInt(document.getElementById("timerMins").value, 10) || 10;
+  timerRemaining = mins * 60; document.getElementById("timerDisplay").textContent = fmtTimer(timerRemaining); document.getElementById("timerMsg").textContent = "";
+});
+/* --- Shopping list wiring --- */
 document.getElementById("printListBtn").addEventListener("click", function () { window.print(); });
-document.getElementById("clearListBtn").addEventListener("click", function () { saveJSON(LIST_KEY, []); renderList(); logDemo('Cleared the shopping list (simulated).'); });
+document.getElementById("clearListBtn").addEventListener("click", function () { if (!confirmAction("Clear the whole shopping list?")) return; saveJSON(LIST_KEY, []); renderList(); logDemo('Cleared the shopping list (simulated).'); });
+document.getElementById("addCustomItemBtn").addEventListener("click", function(){
+  var input = document.getElementById("customShopItem"); var text = input.value.trim(); if (!text) return;
+  var list = getList();
+  if (!list.some(function(e){ return e.text.toLowerCase() === text.toLowerCase(); })) list.push({text:text, done:false, recipe:"Your item"});
+  saveJSON(LIST_KEY, list); input.value = ""; renderList(); logDemo('Added your own shopping item (simulated).');
+});
+document.getElementById("checkAllBtn").addEventListener("click", function(){ var l=getList(); l.forEach(function(e){ e.done=true; }); saveJSON(LIST_KEY, l); renderList(); });
+document.getElementById("uncheckAllBtn").addEventListener("click", function(){ var l=getList(); l.forEach(function(e){ e.done=false; }); saveJSON(LIST_KEY, l); renderList(); });
+document.getElementById("copyListBtn").addEventListener("click", function(){
+  var l = getList(); var text = l.map(function(e){ return (e.done?"[x] ":"[ ] ") + e.text + " (" + e.recipe + ")"; }).join("\n") || "Shopping list is empty.";
+  copyText(text); logDemo('Copied the shopping list (simulated).');
+});
+document.getElementById("exportListBtn").addEventListener("click", function(){
+  var l = getList(); var text = "Xgo Recipe Box — Shopping list (v" + VERSION + ")\n" + l.map(function(e){ return (e.done?"[x] ":"[ ] ") + e.text + " (" + e.recipe + ")"; }).join("\n");
+  downloadFile("xgo-recipe-box-shopping-list.txt", text, "text/plain"); logDemo('Saved the shopping list as .txt (simulated).');
+});
+/* --- Backup: export / import / reset --- */
+document.getElementById("exportAllBtn").addEventListener("click", function(){
+  var text = JSON.stringify(getAllRecipes(), null, 2);
+  downloadFile("xgo-recipe-box-v" + VERSION + ".json", text, "application/json");
+  document.getElementById("backupMsg").textContent = "Exported " + getAllRecipes().length + " recipes as a .json file on this device.";
+  logDemo('Exported all recipes as .json (simulated).');
+});
+document.getElementById("exportAllTxtBtn").addEventListener("click", function(){
+  var text = getAllRecipes().map(function(r){ return recipeAsText(r); }).join("\n\n---\n\n");
+  downloadFile("xgo-recipe-box-v" + VERSION + ".txt", text, "text/plain");
+  document.getElementById("backupMsg").textContent = "Exported " + getAllRecipes().length + " recipes as a .txt file on this device.";
+  logDemo('Exported all recipes as .txt (simulated).');
+});
+document.getElementById("importFile").addEventListener("change", function(e){
+  var file = e.target.files && e.target.files[0]; if (!file) return;
+  var msg = document.getElementById("backupMsg");
+  function handleText(text){
+    try {
+      var data = JSON.parse(text);
+      if (!Array.isArray(data)) throw new Error("not an array");
+      var good = data.filter(function(r){ return r && r.name && Array.isArray(r.ingredients) && Array.isArray(r.steps); });
+      if (!good.length) { msg.textContent = "That file had no usable recipes — it needs a list of recipes with a name, ingredients and steps."; return; }
+      var custom = getCustom();
+      good.forEach(function(r){
+        custom.push({id: slugify(r.name) + "-import-" + Date.now().toString(36) + Math.floor(Math.random()*1000), name:String(r.name).slice(0,120), category:CATEGORIES.indexOf(r.category)!==-1?r.category:"Main", time:parseInt(r.time,10)||30, serves:parseInt(r.serves,10)||4, difficulty:r.difficulty||"Easy", tags:Array.isArray(r.tags)?r.tags:[], desc:String(r.desc||""), ingredients:r.ingredients.map(String), steps:r.steps.map(String), custom:true, createdAt:Date.now()});
+      });
+      saveJSON(CUSTOM_KEY, custom); msg.textContent = "Imported " + good.length + " recipe" + (good.length===1?"":"s") + " from " + file.name + ".";
+      logDemo('Imported ' + good.length + ' recipes from a file (simulated).'); render();
+    } catch(err) { msg.textContent = "Could not read that file — it needs to be a Recipe Box .json export."; }
+  }
+  if (typeof FileReader !== "undefined") { var rd = new FileReader(); rd.onload = function(){ handleText(rd.result); }; rd.readAsText(file); }
+  else { msg.textContent = "File reading is not available in this browser."; }
+});
+document.getElementById("resetDemoBtn").addEventListener("click", function(){
+  if (!confirmAction("Reset to the 12 demo recipes? This removes your own recipes, favourites and cooked history on this device. Your shopping list is kept.")) return;
+  saveJSON(CUSTOM_KEY, []); saveJSON(FAV_KEY, []); saveJSON(COOKED_KEY, {}); saveJSON(RECENT_KEY, []);
+  editingId = null; fillForm(null);
+  document.getElementById("backupMsg").textContent = "Reset to the 12 demo recipes.";
+  logDemo('Reset to demo recipes (simulated).'); closeDetail(); render();
+});
+/* --- Theme / text size --- */
+function applyTheme(){
+  var stored = null; try { stored = localStorage.getItem(THEME_KEY); } catch(e){}
+  var dark = stored === "dark" || (stored === null && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  var b = document.getElementById("themeBtn"); b.textContent = "Dark mode: " + (dark ? "on" : "off"); b.setAttribute("aria-pressed", String(dark));
+  var large = null; try { large = localStorage.getItem(TEXT_KEY); } catch(e){}
+  document.documentElement.setAttribute("data-text", large === "large" ? "large" : "normal");
+  var tb = document.getElementById("textBtn"); tb.textContent = "Larger text: " + (large === "large" ? "on" : "off"); tb.setAttribute("aria-pressed", String(large === "large"));
+}
+document.getElementById("themeBtn").addEventListener("click", function(){
+  var cur = document.documentElement.getAttribute("data-theme");
+  var next = cur === "dark" ? "light" : "dark";
+  try { localStorage.setItem(THEME_KEY, next); } catch(e){}
+  applyTheme(); logDemo('Switched dark mode ' + next + ' (simulated).');
+});
+document.getElementById("textBtn").addEventListener("click", function(){
+  var cur = document.documentElement.getAttribute("data-text");
+  var next = cur === "large" ? "normal" : "large";
+  try { localStorage.setItem(TEXT_KEY, next); } catch(e){}
+  applyTheme(); logDemo('Switched larger text ' + next + ' (simulated).');
+});
+/* Opened-locally note */
+try {
+  var opened = document.getElementById("openedLocally");
+  if (opened && window.location && window.location.protocol === "file:") opened.textContent = "Opened locally (file://) — everything stays on this device.";
+} catch(e){}
+applyTheme();
 logDemo('Demo log started \u2014 simulated entries only.');
 render();
 </script>
